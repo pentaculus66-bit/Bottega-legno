@@ -1,14 +1,13 @@
 {
-  "id": "./",
-  "name": "Bottega Legno - WoodCraft Studio",
+  "name": "Bottega Legno — WoodCraft Studio",
   "short_name": "Bottega Legno",
-  "description": "Gestione progetti di falegnameria, traforo, incisione laser, distinte base e assistente AI artigiano.",
+  "description": "Gestione prioritaria progetti di falegnameria, inventario attrezzi e Maestro AI Falegname.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#FAF6F0",
-  "theme_color": "#A66131",
+  "background_color": "#FFF8F5",
+  "theme_color": "#7D5236",
   "icons": [
     {
       "src": "icon-192.png",
@@ -34,5 +33,21 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": ["image/*", "application/pdf", ".pdf"]
+        }
+      ]
+    }
+  }
 }
