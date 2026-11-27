@@ -135,49 +135,61 @@
 <body class="bg-surface-light text-stone-900 dark:bg-surface-dark dark:text-stone-100 min-h-screen flex flex-col selection:bg-wood-300 selection:text-stone-900">
 
   <!-- =========================================================
-       TOP APP BAR (Material Design 3 - Solo Icone)
+       TOP APP BAR (Material Design 3 - Solo Icone Flat)
   ========================================================== -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-surface-light/90 dark:bg-surface-dark/90 border-b border-stone-200/70 dark:border-stone-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-surface-light dark:bg-surface-dark border-b border-stone-200 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Brand Logo & Name -->
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('projects')">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-wood-500 to-wood-700 text-white flex items-center justify-center shadow-sm">
+      <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('projects')">
+        <div class="w-10 h-10 rounded-2xl bg-wood-600 text-white flex items-center justify-center">
           <span class="material-symbols-rounded text-2xl">carpenter</span>
         </div>
-        <div>
-          <h1 class="font-display font-bold text-lg sm:text-xl leading-tight tracking-tight text-stone-900 dark:text-stone-50">
+        <div class="hidden xs:block sm:block">
+          <h1 class="font-display font-bold text-base sm:text-xl leading-tight tracking-tight text-stone-900 dark:text-stone-50">
             Bottega Legno
           </h1>
-          <p class="text-[11px] font-medium text-wood-700 dark:text-wood-300 hidden sm:block">
+          <p class="text-[11px] font-medium text-wood-700 dark:text-wood-300 hidden md:block">
             WoodCraft Studio • Falegnameria & Traforo
           </p>
         </div>
       </div>
 
-      <!-- Desktop Navigation Pills (Solo Icone per massima compatibilità) -->
-      <nav class="hidden md:flex items-center bg-surface-lightContainer dark:bg-surface-darkContainer p-1.5 rounded-full border border-stone-200/60 dark:border-stone-800 gap-1">
-        <button onclick="switchTab('projects')" id="nav-desk-projects" title="I Tuoi Progetti" aria-label="I Tuoi Progetti" class="nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all">
+      <!-- Navigation Pills (Sempre in alto, solo icone su Mobile e Desktop) -->
+      <nav class="flex items-center bg-surface-lightContainer dark:bg-surface-darkContainer p-1 rounded-full border border-stone-200 dark:border-stone-800 gap-1">
+        <button onclick="switchTab('projects')" id="nav-desk-projects" title="I Tuoi Progetti" aria-label="I Tuoi Progetti" class="nav-desk-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors">
           <span class="material-symbols-rounded text-[20px]">dashboard</span>
         </button>
-        <button onclick="switchTab('tools')" id="nav-desk-tools" title="I Miei Attrezzi" aria-label="I Miei Attrezzi" class="nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all">
+        <button onclick="switchTab('tools')" id="nav-desk-tools" title="I Miei Attrezzi" aria-label="I Miei Attrezzi" class="nav-desk-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors">
           <span class="material-symbols-rounded text-[20px]">handyman</span>
         </button>
-        <button onclick="switchTab('settings')" id="nav-desk-settings" title="Impostazioni, Colori, API & Backup" aria-label="Impostazioni, Colori, API & Backup" class="nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all">
+        <button onclick="switchTab('settings')" id="nav-desk-settings" title="Impostazioni, API & Backup" aria-label="Impostazioni, API & Backup" class="nav-desk-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors">
           <span class="material-symbols-rounded text-[20px]">tune</span>
         </button>
       </nav>
 
-      <!-- Right Actions: Install PWA + Palette Colori + Dark Mode (Solo Icone) -->
-      <div class="flex items-center gap-2">
-        <button id="pwa-install-btn" onclick="triggerPwaInstall()" title="Installa App" aria-label="Installa App" class="hidden m3-btn w-10 h-10 rounded-full bg-wood-600 hover:bg-wood-700 text-white items-center justify-center shadow-sm transition-all">
+      <!-- Right Actions: Install PWA + Tendina Colori + Dark Mode (Pillola Unica Riordinata) -->
+      <div class="flex items-center bg-surface-lightContainer dark:bg-surface-darkContainer p-1 rounded-full border border-stone-200 dark:border-stone-800 gap-1 shrink-0">
+        <button id="pwa-install-btn" onclick="triggerPwaInstall()" title="Installa App" aria-label="Installa App" class="hidden m3-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-wood-600 hover:bg-wood-700 text-white items-center justify-center transition-colors">
           <span class="material-symbols-rounded text-[20px]">install_mobile</span>
         </button>
 
-        <button onclick="cycleAppPalette()" title="Cambia colore tema" aria-label="Cambia colore tema" class="m3-btn w-10 h-10 rounded-full bg-surface-lightContainer dark:bg-surface-darkContainer hover:bg-wood-100 dark:hover:bg-stone-800 flex items-center justify-center text-wood-700 dark:text-wood-300 transition-colors">
-          <span class="material-symbols-rounded text-[20px]">palette</span>
-        </button>
+        <!-- Dropdown Colori Tema -->
+        <div class="relative flex items-center" id="palette-dropdown-wrapper">
+          <button type="button" onclick="togglePaletteDropdown(event)" title="Scegli colore tema" aria-label="Scegli colore tema" class="m3-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-wood-100/70 dark:hover:bg-stone-800 flex items-center justify-center text-wood-700 dark:text-wood-300 transition-colors">
+            <span class="material-symbols-rounded text-[20px]">palette</span>
+          </button>
 
-        <button onclick="toggleTheme()" title="Cambia modalità Chiara/Scura" aria-label="Cambia modalità Chiara/Scura" class="m3-btn w-10 h-10 rounded-full bg-surface-lightContainer dark:bg-surface-darkContainer hover:bg-wood-100 dark:hover:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-200 transition-colors">
+          <div id="palette-dropdown-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard border border-stone-200 dark:border-stone-700 shadow-lg p-2 z-50 space-y-1">
+            <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              Colore Interfaccia
+            </div>
+            <div id="palette-dropdown-list" class="space-y-1">
+              <!-- Popolato da renderPaletteDropdown() -->
+            </div>
+          </div>
+        </div>
+
+        <button onclick="toggleTheme()" title="Cambia modalità Chiara/Scura" aria-label="Cambia modalità Chiara/Scura" class="m3-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-wood-100/70 dark:hover:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-200 transition-colors">
           <span id="theme-icon" class="material-symbols-rounded text-[20px]">dark_mode</span>
         </button>
       </div>
@@ -187,7 +199,7 @@
   <!-- =========================================================
        MAIN CONTENT AREA
   ========================================================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-24">
 
     <!-- *********************************************************
          VIEW 1: DASHBOARD PROGETTI & ANTI-ABBANDONO
@@ -198,15 +210,15 @@
       <div id="focus-banner-container"></div>
 
       <!-- Toolbar: Filtri, Ordinamento e Nuovo Progetto -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h2 class="font-display text-2xl font-bold text-stone-900 dark:text-stone-50">I Tuoi Lavori</h2>
           <p class="text-sm text-stone-600 dark:text-stone-400">Organizzati per priorità reale per portare a termine ciò che inizi.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full lg:w-auto">
           <!-- Filtro Stato -->
-          <select id="filter-status" onchange="renderProjects()" class="px-3.5 py-2.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-wood-500">
+          <select id="filter-status" onchange="renderProjects()" class="h-11 w-full sm:w-auto px-3.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-wood-500">
             <option value="all">Tutti gli stati</option>
             <option value="active_priority">Da finire (Attivi + Da iniziare)</option>
             <option value="in_progress">In corso</option>
@@ -216,14 +228,14 @@
           </select>
 
           <!-- Ordinamento -->
-          <select id="sort-by" onchange="renderProjects()" class="px-3.5 py-2.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-wood-500">
+          <select id="sort-by" onchange="renderProjects()" class="h-11 w-full sm:w-auto px-3.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-wood-500">
             <option value="priority">Ordina: Priorità</option>
             <option value="progress">Ordina: Avanzamento %</option>
             <option value="recent">Ordina: Più recenti</option>
           </select>
 
           <!-- Pulsante Nuovo Progetto -->
-          <button onclick="openProjectModal()" class="m3-btn px-4 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition-all">
+          <button onclick="openProjectModal()" class="m3-btn col-span-2 sm:col-span-1 h-11 px-4 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-sm font-semibold flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors">
             <span class="material-symbols-rounded text-[20px]">add</span>
             <span>Nuovo Lavoro</span>
           </button>
@@ -344,49 +356,26 @@
     </section>
 
     <!-- *********************************************************
-         VIEW 5: IMPOSTAZIONI API (GEMINI & GROQ), COLORI & BACKUP
+         VIEW 5: IMPOSTAZIONI API (GEMINI & GROQ) & BACKUP
     ********************************************************** -->
     <section id="view-settings" class="hidden space-y-6 max-w-4xl mx-auto">
       <div>
-        <h2 class="font-display text-2xl font-bold">Aspetto, Motore AI & Backup</h2>
+        <h2 class="font-display text-2xl font-bold">Motore AI & Backup</h2>
         <p class="text-sm text-stone-600 dark:text-stone-400">
-          Personalizza i colori dell'app, configura le chiavi gratuite <strong>Google Gemini</strong> e <strong>Groq</strong>, scarica le icone PWA ed esporta i tuoi dati.
+          Configura le chiavi gratuite <strong>Google Gemini</strong> e <strong>Groq</strong> per il Maestro Falegname AI ed esporta i tuoi dati.
         </p>
       </div>
 
-      <!-- Selettore Palette Colori Material You -->
-      <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200/80 dark:border-stone-800 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-wood-100 dark:bg-wood-900/50 text-wood-700 dark:text-wood-300 flex items-center justify-center">
-              <span class="material-symbols-rounded text-xl">palette</span>
-            </div>
-            <div>
-              <h3 class="font-display font-bold text-base">Colore Tema Material You</h3>
-              <p class="text-xs text-stone-500 dark:text-stone-400">Scegli la tonalità dell'interfaccia e delle icone scaricabili.</p>
-            </div>
-          </div>
-          <button type="button" onclick="toggleTheme()" class="px-3.5 py-1.5 rounded-full bg-surface-lightContainer dark:bg-surface-darkContainer text-xs font-bold flex items-center gap-1.5 border border-stone-200 dark:border-stone-700">
-            <span class="material-symbols-rounded text-[16px]">contrast</span>
-            <span>Alterna Chiaro / Scuro</span>
-          </button>
-        </div>
-
-        <div id="palette-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-          <!-- Popolato dinamicamente da APP_PALETTES -->
-        </div>
-      </div>
-
       <!-- Toggle Fallback Automatico -->
-      <div class="rounded-m3 bg-wood-100/70 dark:bg-wood-950/40 p-4 sm:p-5 border border-wood-200 dark:border-wood-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="rounded-m3 bg-wood-100/80 dark:bg-wood-950/50 p-4 sm:p-5 border border-wood-200 dark:border-wood-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-start gap-3">
           <div class="w-10 h-10 rounded-2xl bg-wood-600 text-white flex items-center justify-center shrink-0 mt-0.5">
             <span class="material-symbols-rounded text-xl">alt_route</span>
           </div>
           <div>
-            <h3 class="font-display font-bold text-base text-stone-900 dark:text-stone-50">Fallback Automatico tra Provider</h3>
+            <h3 class="font-display font-bold text-base text-stone-900 dark:text-stone-50">Gestione Automatica & Fallback</h3>
             <p class="text-xs text-stone-600 dark:text-stone-300 mt-0.5 leading-relaxed">
-              Se il motore principale raggiunge il limite gratuito (Errore 429) o non risponde, l'app riprova automaticamente con il secondo provider configurato.
+              L'app sceglie automaticamente il motore migliore (Vision per foto/schizzi, LPU rapido per testo) e passa al secondo provider in caso di limite gratuito.
             </p>
           </div>
         </div>
@@ -400,7 +389,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         
         <!-- CARD 1: GOOGLE GEMINI API -->
-        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200/80 dark:border-stone-800 shadow-sm flex flex-col justify-between gap-5">
+        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200 dark:border-stone-800 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-3">
@@ -446,7 +435,7 @@
 
           <!-- Area Test Connessione Gemini -->
           <div class="space-y-2.5 pt-3 border-t border-stone-100 dark:border-stone-800">
-            <button type="button" id="btn-test-gemini" onclick="testGeminiConnection()" class="m3-btn w-full py-2.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all">
+            <button type="button" id="btn-test-gemini" onclick="testGeminiConnection()" class="m3-btn w-full py-2.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors">
               <span class="material-symbols-rounded text-[18px]">network_check</span>
               <span>Testa Connessione Gemini</span>
             </button>
@@ -455,7 +444,7 @@
         </div>
 
         <!-- CARD 2: GROQ API -->
-        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200/80 dark:border-stone-800 shadow-sm flex flex-col justify-between gap-5">
+        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200 dark:border-stone-800 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-3">
@@ -512,7 +501,7 @@
 
           <!-- Area Test Connessione Groq -->
           <div class="space-y-2.5 pt-3 border-t border-stone-100 dark:border-stone-800">
-            <button type="button" id="btn-test-groq" onclick="testGroqConnection()" class="m3-btn w-full py-2.5 px-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all">
+            <button type="button" id="btn-test-groq" onclick="testGroqConnection()" class="m3-btn w-full py-2.5 px-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors">
               <span class="material-symbols-rounded text-[18px]">speed</span>
               <span>Testa Connessione Groq</span>
             </button>
@@ -524,7 +513,7 @@
 
       <!-- Backup & Ripristino Dati -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200/80 dark:border-stone-800 space-y-4">
+        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200 dark:border-stone-800 space-y-4">
           <div class="w-12 h-12 rounded-2xl bg-wood-100 dark:bg-wood-900/50 text-wood-700 dark:text-wood-300 flex items-center justify-center">
             <span class="material-symbols-rounded text-2xl">download</span>
           </div>
@@ -539,7 +528,7 @@
           </button>
         </div>
 
-        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200/80 dark:border-stone-800 space-y-4">
+        <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200 dark:border-stone-800 space-y-4">
           <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
             <span class="material-symbols-rounded text-2xl">upload_file</span>
           </div>
@@ -556,80 +545,35 @@
         </div>
       </div>
 
-      <!-- Info PWA GitHub Pages & Download Icone -->
-      <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200/80 dark:border-stone-800 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="font-display font-bold text-base">Installazione Nativa Android (WebAPK senza badge Chrome)</h3>
-          <button type="button" onclick="runPwaDiagnostics()" class="px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1">
-            <span class="material-symbols-rounded text-[15px]">fact_check</span>
-            <span>Verifica File PWA</span>
-          </button>
+      <!-- Ripristino Dati Esempio -->
+      <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 border border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-display font-bold text-sm">Ripristino Laboratorio</h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Riporta progetti e attrezzi ai valori iniziali di esempio.</p>
         </div>
-        <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-          Per far sì che Chrome su Android installi l'app nativa senza badge, nella cartella principale del repository GitHub devono essere presenti esattamente questi <strong>5 file</strong>: <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>icon-192.png</code> e <code>icon-512.png</code>.
-        </p>
-        <div id="pwa-diagnostics-box" class="hidden text-xs p-3.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 space-y-1.5"></div>
-        <div class="pt-1 flex flex-wrap gap-2.5">
-          <button type="button" onclick="downloadPwaIcon(192)" class="m3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-wood-100 dark:bg-wood-900/50 text-wood-800 dark:text-wood-200 hover:bg-wood-200 flex items-center gap-1.5">
-            <span class="material-symbols-rounded text-[16px]">image</span>
-            <span>Scarica icon-192.png</span>
-          </button>
-          <button type="button" onclick="downloadPwaIcon(512)" class="m3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-wood-100 dark:bg-wood-900/50 text-wood-800 dark:text-wood-200 hover:bg-wood-200 flex items-center gap-1.5">
-            <span class="material-symbols-rounded text-[16px]">image</span>
-            <span>Scarica icon-512.png</span>
-          </button>
-          <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100">
-            Ripristina Dati Iniziali
-          </button>
-        </div>
+        <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100">
+          Ripristina Dati Iniziali
+        </button>
       </div>
     </section>
 
   </main>
 
   <!-- =========================================================
-       FLOATING ACTION BUTTON (FAB) • WIZARD MAESTRO FALEGNAME AI
+       FLOATING ACTION BUTTON (FAB) • WIZARD MAESTRO FALEGNAME AI (FLAT)
   ========================================================== -->
-  <button onclick="openAiWizard()" title="Apri Wizard Maestro Falegname AI" aria-label="Apri Wizard Maestro Falegname AI" class="m3-btn fixed bottom-20 md:bottom-7 right-4 sm:right-7 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-wood-500 to-wood-700 hover:from-wood-600 hover:to-wood-800 text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all ring-4 ring-surface-light/80 dark:ring-surface-dark/80">
+  <button onclick="openAiWizard()" title="Apri Wizard Maestro Falegname AI" aria-label="Apri Wizard Maestro Falegname AI" class="m3-btn fixed bottom-6 right-5 sm:right-7 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white shadow-md flex items-center justify-center transition-colors focus:outline-none">
     <span class="material-symbols-rounded text-[28px] sm:text-[30px]">auto_awesome</span>
   </button>
 
   <!-- =========================================================
-       BOTTOM NAVIGATION BAR (Mobile Material You)
+       WIZARD MODAL: MAESTRO FALEGNAME AI (3 STEP - FLAT)
   ========================================================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-lightContainer/95 dark:bg-surface-darkContainer/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800 px-2 py-1.5">
-    <div class="grid grid-cols-3 gap-1">
-      <button onclick="switchTab('projects')" id="nav-mob-projects" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-5 py-1 rounded-full transition-colors">
-          <span class="material-symbols-rounded text-[22px]">dashboard</span>
-        </span>
-        <span class="text-[11px] font-semibold mt-0.5">Progetti</span>
-      </button>
-
-      <button onclick="switchTab('tools')" id="nav-mob-tools" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-5 py-1 rounded-full transition-colors">
-          <span class="material-symbols-rounded text-[22px]">handyman</span>
-        </span>
-        <span class="text-[11px] font-semibold mt-0.5">Attrezzi</span>
-      </button>
-
-      <button onclick="switchTab('settings')" id="nav-mob-settings" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-5 py-1 rounded-full transition-colors">
-          <span class="material-symbols-rounded text-[22px]">tune</span>
-        </span>
-        <span class="text-[11px] font-semibold mt-0.5">Impostazioni</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- =========================================================
-       WIZARD MODAL: MAESTRO FALEGNAME AI (3 STEP)
-  ========================================================== -->
-  <div id="modal-ai-wizard" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-ai-wizard" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-3 sm:p-5">
     <div class="bg-surface-lightCard dark:bg-surface-darkCard w-full max-w-2xl rounded-m3 border border-stone-200 dark:border-stone-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
       
-      <!-- Header Wizard -->
-      <div class="px-5 sm:px-6 pt-5 pb-4 bg-gradient-to-r from-wood-700 via-wood-800 to-stone-900 text-white shrink-0 space-y-3">
+      <!-- Header Wizard Flat -->
+      <div class="px-5 sm:px-6 pt-5 pb-4 bg-wood-700 text-white shrink-0 space-y-3">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
@@ -655,7 +599,7 @@
           </button>
           <button type="button" onclick="goToWizardStep(2)" id="wiz-ind-2" class="text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-75 transition-all">
             <span class="block text-[10px] uppercase tracking-wider font-bold text-wood-200">Passo 2</span>
-            <span class="block text-xs font-bold truncate">Idea & Motore AI</span>
+            <span class="block text-xs font-bold truncate">Dettagli Lavoro</span>
           </button>
           <button type="button" onclick="goToWizardStep(3)" id="wiz-ind-3" class="text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-75 transition-all">
             <span class="block text-[10px] uppercase tracking-wider font-bold text-wood-200">Passo 3</span>
@@ -716,7 +660,7 @@
           </div>
         </div>
 
-        <!-- STEP 2: DESCRIZIONE DETTAGLIATA & SCELTA MOTORE AI -->
+        <!-- STEP 2: DESCRIZIONE DETTAGLIATA (MOTORE AI GESTITO IN AUTOMATICO) -->
         <div id="wizard-step-2" class="hidden space-y-4">
           <div>
             <div class="flex items-center justify-between mb-1.5">
@@ -725,35 +669,14 @@
                 + Suggerimento rapido
               </button>
             </div>
-            <textarea id="ai-prompt-input" rows="5" placeholder="Es: Vorrei realizzare una lampada da comodino ad incastro in compensato di betulla da 4mm con motivi geometrici traforati, alta circa 22cm..." class="w-full rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer p-3.5 text-sm border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500"></textarea>
+            <textarea id="ai-prompt-input" rows="6" placeholder="Es: Vorrei realizzare una lampada da comodino ad incastro in compensato di betulla da 4mm con motivi geometrici traforati, alta circa 22cm..." class="w-full rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer p-3.5 text-sm border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500"></textarea>
           </div>
 
-          <!-- Selettore Motore AI Multi-Provider -->
-          <div class="p-3.5 rounded-2xl bg-surface-lightContainer/80 dark:bg-surface-darkContainer/80 border border-stone-200/80 dark:border-stone-700 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 flex items-center gap-1">
-                <span class="material-symbols-rounded text-[16px] text-wood-600 dark:text-wood-400">smart_toy</span>
-                Motore AI (Gemini / Groq)
-              </label>
-              <button type="button" onclick="closeAiWizard(); switchTab('settings');" class="text-[11px] font-bold text-wood-700 dark:text-wood-300 hover:underline flex items-center gap-0.5">
-                <span class="material-symbols-rounded text-[14px]">key</span>
-                <span>Gestisci Chiavi API</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <select id="ai-provider-select" onchange="onAiProviderSelectChange()" class="w-full rounded-xl bg-surface-lightCard dark:bg-surface-darkCard px-3 py-2 text-xs font-semibold border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
-                <option value="auto">⚡ Auto (Smart + Fallback)</option>
-                <option value="gemini">✨ Google Gemini</option>
-                <option value="groq">🚀 Groq (Ultra-rapido)</option>
-              </select>
-
-              <select id="ai-model-override" onchange="onAiModelOverrideChange()" class="w-full rounded-xl bg-surface-lightCard dark:bg-surface-darkCard px-3 py-2 text-xs font-semibold border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
-                <!-- Popolato dinamicamente -->
-              </select>
-            </div>
-
-            <div id="ai-routing-hint" class="text-[11px] text-stone-500 dark:text-stone-400 leading-snug"></div>
+          <div class="p-3.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 flex items-center gap-3 text-xs text-stone-600 dark:text-stone-300">
+            <span class="material-symbols-rounded text-wood-600 dark:text-wood-400 text-xl shrink-0">handyman</span>
+            <span>
+              Il Maestro Falegname consulterà automaticamente i tuoi <strong>attrezzi disponibili</strong> e selezionerà il motore AI ottimale per la richiesta.
+            </span>
           </div>
         </div>
 
@@ -770,19 +693,19 @@
       </div>
 
       <!-- Footer Navigazione Wizard -->
-      <div class="px-5 sm:px-6 py-3.5 bg-surface-lightContainer/80 dark:bg-surface-darkContainer/80 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-5 sm:px-6 py-3.5 bg-surface-lightContainer dark:bg-surface-darkContainer border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2 shrink-0">
         <button type="button" id="wiz-prev-btn" onclick="wizardPrevStep()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold hover:bg-stone-200/70 dark:hover:bg-stone-700 flex items-center gap-1">
           <span class="material-symbols-rounded text-[18px]">arrow_back</span>
           <span>Indietro</span>
         </button>
 
         <div class="flex items-center gap-2">
-          <button type="button" id="wiz-next-btn" onclick="wizardNextStep()" class="m3-btn px-5 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-xs">
+          <button type="button" id="wiz-next-btn" onclick="wizardNextStep()" class="m3-btn px-5 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
             <span>Continua</span>
             <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
           </button>
 
-          <button type="button" id="ai-generate-btn" onclick="runWoodcraftAI()" class="hidden m3-btn px-5 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
+          <button type="button" id="ai-generate-btn" onclick="runWoodcraftAI()" class="hidden m3-btn px-5 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
             <span class="material-symbols-rounded text-[18px]">psychology</span>
             <span>Genera Piano di Lavoro</span>
           </button>
@@ -952,7 +875,7 @@
   </div>
 
   <!-- Snackbar / Toast Message Box (Sostituisce window.alert) -->
-  <div id="snackbar" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+  <div id="snackbar" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
     <div id="snackbar-content" class="px-5 py-3 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-sm font-medium shadow-lg flex items-center gap-2.5">
       <span id="snackbar-icon" class="material-symbols-rounded text-[18px]">info</span>
       <span id="snackbar-text">Messaggio</span>
@@ -960,11 +883,11 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT LOGIC (PWA, State, Palette, Gemini + Groq AI)
+       JAVASCRIPT LOGIC (PWA, State, Palette, Wizard AI, Progetti)
   ========================================================== -->
   <script>
     /* =========================================================
-       1. PWA SERVICE WORKER & GENERATORE ICONE PNG
+       1. PWA SERVICE WORKER & PALETTE COLORI
     ========================================================== */
     let deferredPrompt = null;
 
@@ -1006,100 +929,14 @@
       }
     };
 
-    function generateAppIconDataUrl(size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      const pal = APP_PALETTES[appState?.palette || 'walnut'] || APP_PALETTES.walnut;
-
-      // Sfondo pieno arrotondato per icona adattiva Android (maskable)
-      const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, pal[500]);
-      grad.addColorStop(1, pal[800]);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, size, size);
-
-      // Venatura circolare decorativa
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-      ctx.lineWidth = size * 0.025;
-      ctx.beginPath();
-      ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Pittogramma stilizzato squadra + lama da falegname
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      // Squadra da falegname ad L
-      const pad = size * 0.28;
-      const thick = size * 0.09;
-      ctx.beginPath();
-      ctx.roundRect(pad, pad, thick, size * 0.44, size * 0.02);
-      ctx.roundRect(pad, pad, size * 0.44, thick, size * 0.02);
-      ctx.fill();
-
-      // Lama / Riga diagonale
-      ctx.lineWidth = size * 0.055;
-      ctx.beginPath();
-      ctx.moveTo(size * 0.46, size * 0.68);
-      ctx.lineTo(size * 0.70, size * 0.44);
-      ctx.stroke();
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function downloadPwaIcon(size) {
-      const dataUrl = generateAppIconDataUrl(size);
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = `icon-${size}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast(`File icon-${size}.png scaricato!`, 'download');
-    }
-
     function initPwaSetup() {
       try {
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.register('sw.js').catch(() => {
-            // Fallback silenzioso in anteprima locale
-          });
+          navigator.serviceWorker.register('sw.js').catch(() => {});
         }
       } catch (err) {
         console.debug('PWA init info:', err);
       }
-    }
-
-    async function runPwaDiagnostics() {
-      const box = document.getElementById('pwa-diagnostics-box');
-      if (!box) return;
-      box.classList.remove('hidden');
-      box.innerHTML = 'Controllo file su server in corso...';
-
-      const filesToCheck = ['manifest.json', 'sw.js', 'icon-192.png', 'icon-512.png'];
-      const results = [];
-
-      for (const file of filesToCheck) {
-        try {
-          const res = await fetch(file, { cache: 'no-store' });
-          results.push(res.ok
-            ? `<div class="text-emerald-700 dark:text-emerald-300 font-semibold">✅ <code>${file}</code> trovato (HTTP ${res.status})</div>`
-            : `<div class="text-red-600 dark:text-red-400 font-semibold">❌ <code>${file}</code> MANCANTE (HTTP ${res.status}) → Caricalo su GitHub!</div>`
-          );
-        } catch (e) {
-          results.push(`<div class="text-red-600 dark:text-red-400 font-semibold">❌ <code>${file}</code> non raggiungibile</div>`);
-        }
-      }
-
-      const swActive = ('serviceWorker' in navigator && navigator.serviceWorker.controller)
-        ? '<div class="text-emerald-700 dark:text-emerald-300 font-semibold">✅ Service Worker attivo e in controllo della pagina</div>'
-        : '<div class="text-amber-700 dark:text-amber-300 font-semibold">⚠️ Service Worker non ancora attivo (ricarica la pagina 1 volta dopo aver caricato sw.js)</div>';
-
-      box.innerHTML = results.join('') + `<div class="pt-1 border-t border-stone-200 dark:border-stone-700">${swActive}</div>`;
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1224,7 +1061,7 @@
       theme: 'light',
       palette: 'walnut',
       aiSettings: {
-        providerMode: 'auto', // 'auto' | 'gemini' | 'groq'
+        providerMode: 'auto',
         geminiKey: '',
         geminiModel: 'gemini-3.8-flash',
         groqKey: '',
@@ -1279,7 +1116,7 @@
         id: 'qwen/qwen3.8-27b',
         label: 'qwen/qwen3.8-27b • Multimodale Vision + Ragionamento',
         vision: true,
-        desc: 'Unico modello Free Tier Groq con visione nativa: analizza schizzi e foto + ragiona su quote e falegnameria.'
+        desc: 'Modello Free Tier Groq con visione nativa: analizza schizzi e foto + ragiona su quote e falegnameria.'
       },
       {
         id: 'openai/gpt-oss-120b',
@@ -1306,6 +1143,8 @@
     let aiUploadedBase64 = null;
     let aiUploadedMime = 'image/jpeg';
     let lastAiGeneratedResult = null;
+    let wizardCurrentStep = 1;
+    let wizardGoal = 'new_idea';
 
     function loadState() {
       try {
@@ -1344,7 +1183,7 @@
     }
 
     /* =========================================================
-       3. GESTIONE TEMA, PALETTE COLORI & NAVIGAZIONE UI
+       3. GESTIONE TEMA, TENDINA COLORI & NAVIGAZIONE UI
     ========================================================== */
     function applyPalette(paletteKey, persist = true) {
       const key = APP_PALETTES[paletteKey] ? paletteKey : 'walnut';
@@ -1363,35 +1202,46 @@
       root.style.setProperty('--surface-dark-card', pal.sDarkCard);
 
       applyTheme();
-      renderPaletteSelector();
-      if (persist) saveState();
+      renderPaletteDropdown();
+      if (persist) {
+        saveState();
+        showToast(`Colore: ${pal.name}`, 'palette');
+      }
     }
 
-    function cycleAppPalette() {
-      const keys = Object.keys(APP_PALETTES);
-      const nextIdx = (keys.indexOf(appState.palette || 'walnut') + 1) % keys.length;
-      const nextKey = keys[nextIdx];
-      applyPalette(nextKey, true);
-      showToast(`Tema colore: ${APP_PALETTES[nextKey].name}`, 'palette');
+    function togglePaletteDropdown(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('palette-dropdown-menu');
+      if (!menu) return;
+      renderPaletteDropdown();
+      menu.classList.toggle('hidden');
     }
 
-    function renderPaletteSelector() {
-      const grid = document.getElementById('palette-selector-grid');
-      if (!grid) return;
+    function closePaletteDropdown() {
+      const menu = document.getElementById('palette-dropdown-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('palette-dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closePaletteDropdown();
+      }
+    });
+
+    function renderPaletteDropdown() {
+      const list = document.getElementById('palette-dropdown-list');
+      if (!list) return;
       const currentKey = appState.palette || 'walnut';
-      grid.innerHTML = Object.entries(APP_PALETTES).map(([key, pal]) => {
+      list.innerHTML = Object.entries(APP_PALETTES).map(([key, pal]) => {
         const isSelected = key === currentKey;
         return `
-          <button type="button" onclick="applyPalette('${key}', true)" class="m3-btn p-3 rounded-2xl border text-left transition-all flex flex-col gap-2 ${isSelected ? 'border-wood-600 bg-wood-100/80 dark:bg-wood-900/50 ring-2 ring-wood-500/40' : 'border-stone-200 dark:border-stone-700 bg-surface-lightContainer/60 dark:bg-surface-darkContainer/60 hover:border-wood-400'}">
-            <div class="flex items-center justify-between w-full">
-              <div class="flex -space-x-1.5">
-                <span class="w-5 h-5 rounded-full border border-white dark:border-stone-800 shadow-xs" style="background:${pal[600]}"></span>
-                <span class="w-5 h-5 rounded-full border border-white dark:border-stone-800 shadow-xs" style="background:${pal[400]}"></span>
-                <span class="w-5 h-5 rounded-full border border-white dark:border-stone-800 shadow-xs" style="background:${pal[200]}"></span>
-              </div>
-              ${isSelected ? '<span class="material-symbols-rounded text-[18px] text-wood-700 dark:text-wood-300">check_circle</span>' : ''}
-            </div>
-            <span class="text-xs font-bold leading-tight">${escapeHtml(pal.name)}</span>
+          <button type="button" onclick="applyPalette('${key}', true); closePaletteDropdown();" class="w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-left text-xs font-semibold transition-colors ${isSelected ? 'bg-wood-100 dark:bg-wood-900/60 text-wood-900 dark:text-wood-100' : 'hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200'}">
+            <span class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background:${pal[600]}"></span>
+              <span>${escapeHtml(pal.name)}</span>
+            </span>
+            ${isSelected ? '<span class="material-symbols-rounded text-[16px] text-wood-700 dark:text-wood-300">check</span>' : ''}
           </button>
         `;
       }).join('');
@@ -1427,41 +1277,111 @@
         if (el) el.classList.toggle('hidden', v !== tabName);
       });
 
-      // Aggiorna stili nav desktop (solo icone circolari)
       const navTarget = tabName === 'detail' ? 'projects' : tabName;
       document.querySelectorAll('.nav-desk-btn').forEach(btn => {
         const isActive = btn.id === `nav-desk-${navTarget}`;
         btn.className = isActive
-          ? 'nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all bg-wood-600 text-white shadow-xs'
-          : 'nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all text-stone-600 dark:text-stone-300 hover:bg-wood-100/70 dark:hover:bg-stone-800';
-      });
-
-      // Aggiorna stili nav mobile
-      document.querySelectorAll('.nav-mob-btn').forEach(btn => {
-        const isActive = btn.id === `nav-mob-${navTarget}`;
-        const pill = btn.querySelector('.nav-pill');
-        if (isActive) {
-          btn.classList.add('text-wood-700', 'dark:text-wood-300');
-          btn.classList.remove('text-stone-500', 'dark:text-stone-400');
-          pill.classList.add('bg-wood-200/80', 'dark:bg-wood-900/70');
-        } else {
-          btn.classList.remove('text-wood-700', 'dark:text-wood-300');
-          btn.classList.add('text-stone-500', 'dark:text-stone-400');
-          pill.classList.remove('bg-wood-200/80', 'dark:bg-wood-900/70');
-        }
+          ? 'nav-desk-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors bg-wood-600 text-white'
+          : 'nav-desk-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors text-stone-600 dark:text-stone-300 hover:bg-wood-100/70 dark:hover:bg-stone-800';
       });
 
       if (tabName === 'projects') renderProjects();
       if (tabName === 'tools') renderTools();
-      if (tabName === 'settings') {
-        initAiSettingsUI();
-        renderPaletteSelector();
-      }
+      if (tabName === 'settings') initAiSettingsUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /* =========================================================
-       4. DASHBOARD PROGETTI & FOCUS MODE (ANTI-ABBANDONO)
+       4. WIZARD MAESTRO FALEGNAME AI (3 STEP + ROUTING AUTO)
+    ========================================================== */
+    function openAiWizard(options = {}) {
+      populateAiProjectSelect();
+      const availCount = appState.tools.filter(t => t.status === 'available').length;
+      const countBadge = document.getElementById('ai-tools-count-badge');
+      if (countBadge) countBadge.textContent = `${availCount} attrezzi disponibili`;
+
+      if (options.targetProjectId) {
+        document.getElementById('ai-target-project').value = options.targetProjectId;
+      }
+      if (options.goal) {
+        selectWizardGoal(options.goal);
+      } else {
+        selectWizardGoal('new_idea');
+      }
+      if (typeof options.prompt === 'string') {
+        document.getElementById('ai-prompt-input').value = options.prompt;
+      }
+
+      goToWizardStep(options.step || 1);
+      openModal('modal-ai-wizard');
+    }
+
+    function closeAiWizard() {
+      closeModal('modal-ai-wizard');
+    }
+
+    function selectWizardGoal(goal) {
+      wizardGoal = goal;
+      document.querySelectorAll('.wiz-goal-card').forEach(card => {
+        const isSelected = card.id === `wiz-goal-${goal}`;
+        card.className = isSelected
+          ? 'wiz-goal-card p-3.5 rounded-2xl border-2 border-wood-600 bg-wood-50 dark:bg-wood-950/40 text-left space-y-1 transition-all'
+          : 'wiz-goal-card p-3.5 rounded-2xl border border-stone-200 dark:border-stone-700 bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50 text-left space-y-1 transition-all';
+      });
+    }
+
+    function insertPromptPreset() {
+      const textarea = document.getElementById('ai-prompt-input');
+      const targetId = document.getElementById('ai-target-project').value;
+      const proj = appState.projects.find(p => p.id === targetId);
+
+      if (wizardGoal === 'unblock') {
+        textarea.value = proj
+          ? `Ho un problema su "${proj.name}": ${proj.notes || 'difficoltà nell’incastro/taglio'}. Come risolvo con i miei attrezzi senza rovinare il legno?`
+          : 'Durante il taglio al traforo il compensato di betulla da 4mm tende a scheggiarsi negli angoli interni stretti. Come procedo al meglio?';
+      } else if (wizardGoal === 'improve_project' && proj) {
+        textarea.value = `Prepara la distinta base completa, l’ordine esatto di taglio e assemblaggio e uno schema quotato per "${proj.name}" (${proj.description || ''}).`;
+      } else {
+        textarea.value = 'Vorrei costruire un portatovaglioli o una lanterna da tavolo ad incastro in compensato di betulla 4mm, dimensioni circa 18x12x15cm, con decorazioni traforate e finitura naturale.';
+      }
+    }
+
+    function goToWizardStep(step) {
+      wizardCurrentStep = step;
+      [1, 2, 3].forEach(s => {
+        const stepEl = document.getElementById(`wizard-step-${s}`);
+        const indEl = document.getElementById(`wiz-ind-${s}`);
+        if (stepEl) stepEl.classList.toggle('hidden', s !== step);
+        if (indEl) {
+          indEl.className = s === step
+            ? 'text-left p-2 rounded-xl bg-white/20 border border-white/30 transition-all'
+            : 'text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-75 transition-all';
+        }
+      });
+
+      const prevBtn = document.getElementById('wiz-prev-btn');
+      const nextBtn = document.getElementById('wiz-next-btn');
+      const genBtn = document.getElementById('ai-generate-btn');
+
+      if (prevBtn) prevBtn.classList.toggle('invisible', step === 1);
+      if (nextBtn) nextBtn.classList.toggle('hidden', step !== 1);
+      if (genBtn) genBtn.classList.toggle('hidden', step !== 2);
+    }
+
+    function wizardNextStep() {
+      if (wizardCurrentStep < 3) {
+        goToWizardStep(wizardCurrentStep + 1);
+      }
+    }
+
+    function wizardPrevStep() {
+      if (wizardCurrentStep > 1) {
+        goToWizardStep(wizardCurrentStep - 1);
+      }
+    }
+
+    /* =========================================================
+       5. DASHBOARD PROGETTI, PRIORITÀ & FOCUS MODE
     ========================================================== */
     function getStatusMeta(status) {
       switch (status) {
@@ -1525,6 +1445,7 @@
 
     function renderFocusBanner() {
       const container = document.getElementById('focus-banner-container');
+      if (!container) return;
       const activeCandidates = appState.projects
         .filter(p => p.status === 'in_progress' || p.status === 'blocked')
         .sort((a, b) => getPriorityMeta(b.priority).weight - getPriorityMeta(a.priority).weight);
@@ -1540,15 +1461,15 @@
       const unfinishedCount = appState.projects.filter(p => p.status !== 'done').length;
 
       container.innerHTML = `
-        <div class="rounded-m3 p-5 sm:p-6 bg-gradient-to-r ${isBlocked ? 'from-amber-900/90 via-stone-900 to-stone-900 border-amber-500/40' : 'from-wood-800 via-wood-900 to-stone-900 border-wood-500/40'} text-white border shadow-md">
+        <div class="rounded-m3 p-5 sm:p-6 ${isBlocked ? 'bg-amber-900 border-amber-700' : 'bg-wood-800 border-wood-700'} text-white border">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-2 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${isBlocked ? 'bg-amber-500/25 text-amber-200' : 'bg-wood-400/25 text-wood-200'}">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-white">
                   <span class="material-symbols-rounded text-[16px]">${isBlocked ? 'report_problem' : 'bolt'}</span>
                   ${isBlocked ? 'Lavoro in Pausa da Sbloccare' : 'Focus Mode • Continua da dove hai lasciato'}
                 </span>
-                <span class="text-xs text-stone-300">
+                <span class="text-xs text-white/80">
                   (${unfinishedCount} lavori aperti in coda)
                 </span>
               </div>
@@ -1558,8 +1479,8 @@
               </h3>
 
               ${focusProj.notes ? `
-                <div class="p-3 rounded-2xl bg-black/25 border border-white/10 text-xs sm:text-sm text-wood-100 flex items-start gap-2">
-                  <span class="material-symbols-rounded text-amber-400 text-[18px] shrink-0 mt-0.5">push_pin</span>
+                <div class="p-3 rounded-2xl bg-black/20 border border-white/10 text-xs sm:text-sm text-white/95 flex items-start gap-2">
+                  <span class="material-symbols-rounded text-amber-300 text-[18px] shrink-0 mt-0.5">push_pin</span>
                   <span><strong>Ultimo appunto:</strong> ${escapeHtml(focusProj.notes)}</span>
                 </div>
               ` : ''}
@@ -1567,21 +1488,19 @@
 
             <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
               <div class="w-full sm:w-44">
-                <div class="flex justify-between text-xs font-semibold mb-1 text-wood-200">
+                <div class="flex justify-between text-xs font-semibold mb-1 text-white/90">
                   <span>Avanzamento</span>
                   <span>${progress}%</span>
                 </div>
-                <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
-                  <div class="h-full bg-wood-400 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+                <div class="w-full h-2.5 rounded-full bg-white/20 overflow-hidden">
+                  <div class="h-full bg-white rounded-full transition-all duration-300" style="width: ${progress}%"></div>
                 </div>
               </div>
 
-              <div class="flex items-center gap-2">
-                <button onclick="openProjectDetail('${focusProj.id}')" class="m3-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-white text-stone-900 hover:bg-wood-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-xs">
-                  <span class="material-symbols-rounded text-[18px]">play_arrow</span>
-                  <span>Riprendi Lavoro</span>
-                </button>
-              </div>
+              <button onclick="openProjectDetail('${focusProj.id}')" class="m3-btn px-4 py-2.5 rounded-2xl bg-white text-stone-900 hover:bg-stone-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+                <span class="material-symbols-rounded text-[18px]">play_arrow</span>
+                <span>Riprendi Lavoro</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1592,6 +1511,7 @@
       renderFocusBanner();
 
       const grid = document.getElementById('projects-grid');
+      if (!grid) return;
       const statusFilter = document.getElementById('filter-status').value;
       const sortBy = document.getElementById('sort-by').value;
 
@@ -1619,10 +1539,10 @@
 
       if (list.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-10 text-center border border-stone-200/80 dark:border-stone-800 space-y-3">
+          <div class="col-span-full rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-10 text-center border border-stone-200 dark:border-stone-800 space-y-3">
             <span class="material-symbols-rounded text-4xl text-wood-500">inventory_2</span>
             <h3 class="font-display font-bold text-lg">Nessun progetto in questa vista</h3>
-            <p class="text-sm text-stone-500 max-w-md mx-auto">Aggiungi un nuovo progetto manualmente oppure chiedi al Maestro AI di generare la distinta base da una tua idea.</p>
+            <p class="text-sm text-stone-500 max-w-md mx-auto">Aggiungi un nuovo progetto manualmente oppure apri il Wizard AI in basso a destra.</p>
             <button onclick="openProjectModal()" class="m3-btn px-4 py-2 rounded-full bg-wood-600 text-white text-sm font-semibold">Crea Progetto</button>
           </div>
         `;
@@ -1637,10 +1557,10 @@
         const doneBom = proj.bom ? proj.bom.filter(i => i.checked).length : 0;
 
         return `
-          <article onclick="openProjectDetail('${proj.id}')" class="group cursor-pointer rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 border border-stone-200/80 dark:border-stone-800 hover:border-wood-400 dark:hover:border-wood-600 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${proj.status === 'done' ? 'opacity-75' : ''}">
+          <article onclick="openProjectDetail('${proj.id}')" class="group cursor-pointer rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 border border-stone-200 dark:border-stone-800 hover:border-wood-500 transition-colors flex flex-col justify-between gap-4 ${proj.status === 'done' ? 'opacity-75' : ''}">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="cycleProjectPriority(event, '${proj.id}')" title="Clicca per cambiare priorità" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${pMeta.badge} hover:scale-105 transition-transform">
+                <button type="button" onclick="cycleProjectPriority(event, '${proj.id}')" title="Clicca per cambiare priorità" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${pMeta.badge}">
                   <span class="w-2 h-2 rounded-full ${pMeta.dot}"></span>
                   ${pMeta.label}
                 </button>
@@ -1668,7 +1588,7 @@
               ` : ''}
             </div>
 
-            <div class="space-y-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+            <div class="space-y-2 pt-2 border-t border-stone-100 dark:border-stone-800">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-stone-500 dark:text-stone-400 font-medium">
                   Distinta: <strong class="text-stone-800 dark:text-stone-200">${doneBom}/${totalBom}</strong> voci
@@ -1685,7 +1605,7 @@
     }
 
     /* =========================================================
-       5. SCHEDA DETTAGLIO PROGETTO (BOM + CONTROLLO ATTREZZI)
+       6. SCHEDA DETTAGLIO PROGETTO (BOM + CONTROLLO ATTREZZI)
     ========================================================== */
     function openProjectDetail(projectId) {
       currentProjectId = projectId;
@@ -1760,7 +1680,7 @@
             ${items.length === 0 ? `
               <p class="text-xs text-stone-400 italic py-1">${cat.empty}</p>
             ` : `
-              <div class="divide-y divide-stone-100 dark:divide-stone-800 rounded-2xl bg-surface-lightContainer/60 dark:bg-surface-darkContainer/60 border border-stone-200/60 dark:border-stone-800 overflow-hidden">
+              <div class="divide-y divide-stone-100 dark:divide-stone-800 rounded-2xl bg-surface-lightContainer/60 dark:bg-surface-darkContainer/60 border border-stone-200 dark:border-stone-800 overflow-hidden">
                 ${items.map(item => {
                   let toolMatchBadge = '';
                   if (cat.key === 'tool') {
@@ -1809,7 +1729,7 @@
               Guida Tecnica & Schema AI
             </h3>
           </div>
-          ${proj.aiGuide.summary ? `<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed bg-wood-50 dark:bg-wood-950/30 p-3 rounded-2xl border border-wood-200/60 dark:border-wood-900/50">${escapeHtml(proj.aiGuide.summary)}</p>` : ''}
+          ${proj.aiGuide.summary ? `<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed bg-wood-50 dark:bg-wood-950/30 p-3 rounded-2xl border border-wood-200 dark:border-wood-900/50">${escapeHtml(proj.aiGuide.summary)}</p>` : ''}
           ${proj.aiGuide.svgDiagram ? `<div class="ai-svg-container">${proj.aiGuide.svgDiagram}</div>` : ''}
           ${proj.aiGuide.steps && proj.aiGuide.steps.length ? `
             <ol class="space-y-2 text-xs text-stone-700 dark:text-stone-300 list-decimal list-inside">
@@ -1889,14 +1809,16 @@
     }
 
     /* =========================================================
-       6. CRUD MODALS (PROGETTI, BOM, ATTREZZI)
+       7. CRUD MODALS (PROGETTI, BOM, ATTREZZI)
     ========================================================== */
     function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
     }
 
     function openProjectModal(editId = null) {
@@ -2007,26 +1929,26 @@
     }
 
     /* =========================================================
-       7. INVENTARIO ATTREZZI ("I MIEI ATTREZZI")
+       8. INVENTARIO ATTREZZI ("I MIEI ATTREZZI")
     ========================================================== */
     function renderTools() {
       const available = appState.tools.filter(t => t.status === 'available').length;
       const maintenance = appState.tools.length - available;
 
       document.getElementById('tools-stats-bar').innerHTML = `
-        <div class="rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard p-4 border border-stone-200/80 dark:border-stone-800">
+        <div class="rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard p-4 border border-stone-200 dark:border-stone-800">
           <span class="text-xs text-stone-500">Totale Attrezzi</span>
           <p class="font-display text-2xl font-bold mt-0.5">${appState.tools.length}</p>
         </div>
-        <div class="rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard p-4 border border-stone-200/80 dark:border-stone-800">
+        <div class="rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard p-4 border border-stone-200 dark:border-stone-800">
           <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Pronti all'uso</span>
           <p class="font-display text-2xl font-bold mt-0.5 text-emerald-700 dark:text-emerald-300">${available}</p>
         </div>
-        <div class="rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard p-4 border border-stone-200/80 dark:border-stone-800">
+        <div class="rounded-2xl bg-surface-lightCard dark:bg-surface-darkCard p-4 border border-stone-200 dark:border-stone-800">
           <span class="text-xs text-amber-600 dark:text-amber-400 font-semibold">In manutenzione</span>
           <p class="font-display text-2xl font-bold mt-0.5 text-amber-700 dark:text-amber-300">${maintenance}</p>
         </div>
-        <div class="rounded-2xl bg-wood-100/70 dark:bg-wood-950/40 p-4 border border-wood-200 dark:border-wood-900 flex items-center gap-2">
+        <div class="rounded-2xl bg-wood-100/80 dark:bg-wood-950/50 p-4 border border-wood-200 dark:border-wood-900 flex items-center gap-2">
           <span class="material-symbols-rounded text-wood-700 dark:text-wood-300">smart_toy</span>
           <span class="text-xs font-medium text-wood-900 dark:text-wood-200">Sincronizzato con Maestro AI</span>
         </div>
@@ -2036,7 +1958,7 @@
       grid.innerHTML = appState.tools.map(tool => {
         const isAvail = tool.status === 'available';
         return `
-          <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 border border-stone-200/80 dark:border-stone-800 flex flex-col justify-between gap-3">
+          <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 border border-stone-200 dark:border-stone-800 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-wood-100 dark:bg-wood-900/60 text-wood-800 dark:text-wood-200">
@@ -2120,7 +2042,7 @@
     }
 
     /* =========================================================
-       8. INTEGRAZIONE MULTI-PROVIDER AI (GEMINI + GROQ + TEST)
+       9. IMPOSTAZIONI API (GEMINI & GROQ) + TEST CONNESSIONE
     ========================================================== */
     function getAllGroqModels() {
       const baseIds = new Set(GROQ_FREE_MODELS.map(m => m.id));
@@ -2180,7 +2102,6 @@
       }
 
       updateModelDescriptions();
-      syncAiSelectorControls();
     }
 
     function updateModelDescriptions() {
@@ -2204,7 +2125,6 @@
       s.groqCustomModel = (document.getElementById('setting-groq-custom-model')?.value || '').trim();
       s.autoFallback = document.getElementById('setting-auto-fallback')?.checked !== false;
       saveState();
-      syncAiSelectorControls();
     }
 
     function togglePasswordVisibility(inputId, btnEl) {
@@ -2217,82 +2137,6 @@
         input.type = 'password';
         icon.textContent = 'visibility';
       }
-    }
-
-    function syncAiSelectorControls() {
-      const provSelect = document.getElementById('ai-provider-select');
-      const modSelect = document.getElementById('ai-model-override');
-      const hintEl = document.getElementById('ai-routing-hint');
-      if (!provSelect || !modSelect || !hintEl) return;
-
-      const s = appState.aiSettings;
-      provSelect.value = s.providerMode || 'auto';
-
-      const activeGroqId = s.groqCustomModel || s.groqModel;
-
-      if (s.providerMode === 'gemini') {
-        modSelect.disabled = false;
-        modSelect.innerHTML = GEMINI_FREE_MODELS.map(m =>
-          `<option value="${m.id}" ${s.geminiModel === m.id ? 'selected' : ''}>${m.id}</option>`
-        ).join('');
-      } else if (s.providerMode === 'groq') {
-        modSelect.disabled = false;
-        const allGroq = getAllGroqModels();
-        let optionsHtml = allGroq.map(m =>
-          `<option value="${m.id}" ${activeGroqId === m.id ? 'selected' : ''}>${m.id}</option>`
-        ).join('');
-        if (s.groqCustomModel && !allGroq.some(m => m.id === s.groqCustomModel)) {
-          optionsHtml = `<option value="${escapeHtml(s.groqCustomModel)}" selected>${escapeHtml(s.groqCustomModel)} (Custom)</option>` + optionsHtml;
-        }
-        modSelect.innerHTML = optionsHtml;
-      } else {
-        modSelect.disabled = true;
-        modSelect.innerHTML = `<option value="auto">Instradamento intelligente</option>`;
-      }
-
-      const hasGem = Boolean(s.geminiKey);
-      const hasGroq = Boolean(s.groqKey);
-
-      if (!hasGem && !hasGroq) {
-        hintEl.innerHTML = `<span class="text-amber-700 dark:text-amber-300 font-semibold">⚠️ Nessuna chiave API inserita:</span> verrà usata la <strong>Modalità Demo locale</strong>. Inserisci Gemini o Groq in <em>Impostazioni</em>.`;
-      } else if (s.providerMode === 'auto') {
-        const parts = [];
-        if (hasGem) parts.push(`Gemini (<code>${escapeHtml(s.geminiModel)}</code>)`);
-        if (hasGroq) parts.push(`Groq (<code>${escapeHtml(activeGroqId)}</code>)`);
-        hintEl.innerHTML = `✅ Pronti: ${parts.join(' + ')}. ${aiUploadedBase64 ? 'Immagine rilevata: priorità a modello Vision.' : 'Foto → Gemini/Qwen Vision • Testo → Groq/Gemini.'}`;
-      } else if (s.providerMode === 'gemini') {
-        hintEl.innerHTML = hasGem
-          ? `✨ Userà <strong>Google Gemini</strong> (<code>${escapeHtml(s.geminiModel)}</code>) con supporto completo a testo e immagini.`
-          : `<span class="text-red-600 dark:text-red-400 font-semibold">✕ Chiave Gemini mancante.</span> Inseriscila nelle impostazioni.`;
-      } else if (s.providerMode === 'groq') {
-        const visionOk = isGroqModelVisionCapable(activeGroqId);
-        hintEl.innerHTML = hasGroq
-          ? `🚀 Userà <strong>Groq</strong> (<code>${escapeHtml(activeGroqId)}</code>). ${!visionOk && aiUploadedBase64 ? '<span class="text-amber-600 dark:text-amber-300 font-semibold">Nota: modello solo testo, l’immagine verrà dirottata su Qwen Vision.</span>' : ''}`
-          : `<span class="text-red-600 dark:text-red-400 font-semibold">✕ Chiave Groq mancante.</span> Inseriscila nelle impostazioni.`;
-      }
-    }
-
-    function onAiProviderSelectChange() {
-      appState.aiSettings.providerMode = document.getElementById('ai-provider-select').value;
-      saveState();
-      syncAiSelectorControls();
-    }
-
-    function onAiModelOverrideChange() {
-      const mode = appState.aiSettings.providerMode;
-      const val = document.getElementById('ai-model-override').value;
-      if (mode === 'gemini') {
-        appState.aiSettings.geminiModel = val;
-      } else if (mode === 'groq') {
-        if (appState.aiSettings.groqCustomModel && val === appState.aiSettings.groqCustomModel) {
-          // mantiene custom
-        } else {
-          appState.aiSettings.groqCustomModel = '';
-          appState.aiSettings.groqModel = val;
-        }
-      }
-      saveState();
-      syncAiSelectorControls();
     }
 
     async function testGeminiConnection() {
@@ -2450,11 +2294,10 @@
       }
     }
 
+    /* =========================================================
+       10. MOTORE AI ARTIGIANO (GEMINI + GROQ IN AUTOMATICO)
+    ========================================================== */
     function populateAiProjectSelect() {
-      const availCount = appState.tools.filter(t => t.status === 'available').length;
-      const countEl = document.getElementById('ai-tools-count-badge');
-      if (countEl) countEl.textContent = `${availCount} attrezzi disponibili`;
-
       const select = document.getElementById('ai-target-project');
       if (!select) return;
       const currentVal = select.value;
@@ -2465,116 +2308,26 @@
       }
     }
 
-    let currentWizardStep = 1;
-    let currentWizardGoal = 'new_idea';
-
-    function openAiWizard(initialStep = 1) {
-      populateAiProjectSelect();
-      syncAiSelectorControls();
-      openModal('modal-ai-wizard');
-      goToWizardStep(initialStep);
-    }
-
-    function closeAiWizard() {
-      closeModal('modal-ai-wizard');
-    }
-
-    function selectWizardGoal(goal) {
-      currentWizardGoal = goal;
-      ['new_idea', 'improve_project', 'unblock'].forEach(g => {
-        const el = document.getElementById(`wiz-goal-${g}`);
-        if (!el) return;
-        if (g === goal) {
-          el.className = 'wiz-goal-card p-3.5 rounded-2xl border-2 border-wood-600 bg-wood-50 dark:bg-wood-950/40 text-left space-y-1 transition-all';
-        } else {
-          el.className = 'wiz-goal-card p-3.5 rounded-2xl border border-stone-200 dark:border-stone-700 bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50 text-left space-y-1 transition-all';
-        }
-      });
-
-      const targetSelect = document.getElementById('ai-target-project');
-      if (goal === 'new_idea' && targetSelect) {
-        targetSelect.value = 'new';
-      } else if ((goal === 'improve_project' || goal === 'unblock') && targetSelect && targetSelect.value === 'new' && appState.projects.length > 0) {
-        targetSelect.value = currentProjectId || appState.projects[0].id;
-      }
-    }
-
-    function goToWizardStep(step) {
-      currentWizardStep = step;
-      [1, 2, 3].forEach(s => {
-        const panel = document.getElementById(`wizard-step-${s}`);
-        const ind = document.getElementById(`wiz-ind-${s}`);
-        if (panel) panel.classList.toggle('hidden', s !== step);
-        if (ind) {
-          ind.className = s === step
-            ? 'text-left p-2 rounded-xl bg-white/25 border border-white/40 transition-all'
-            : (s < step
-              ? 'text-left p-2 rounded-xl bg-white/15 border border-white/20 transition-all'
-              : 'text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-70 transition-all');
-        }
-      });
-
-      const prevBtn = document.getElementById('wiz-prev-btn');
-      const nextBtn = document.getElementById('wiz-next-btn');
-      const genBtn = document.getElementById('ai-generate-btn');
-
-      if (prevBtn) prevBtn.classList.toggle('invisible', step === 1);
-      if (nextBtn) nextBtn.classList.toggle('hidden', step !== 1);
-      if (genBtn) {
-        genBtn.classList.toggle('hidden', step !== 2);
-        genBtn.classList.toggle('flex', step === 2);
-      }
-    }
-
-    function wizardNextStep() {
-      if (currentWizardStep === 1) {
-        const promptInput = document.getElementById('ai-prompt-input');
-        const targetVal = document.getElementById('ai-target-project').value;
-        if (targetVal !== 'new' && !promptInput.value.trim()) {
-          const proj = appState.projects.find(p => p.id === targetVal);
-          if (proj) {
-            promptInput.value = currentWizardGoal === 'unblock'
-              ? `AIUTO SBLOCCO per "${proj.name}". Punto attuale: ${proj.notes || proj.description || 'difficoltà di taglio/incastro'}. Come posso proseguire con i miei attrezzi?`
-              : `Progetto: "${proj.name}". ${proj.description || ''}. Generami la distinta base e la guida passo-passo ottimizzata per i miei attrezzi.`;
-          }
-        }
-        goToWizardStep(2);
-      }
-    }
-
-    function wizardPrevStep() {
-      if (currentWizardStep > 1) {
-        goToWizardStep(currentWizardStep - 1);
-      }
-    }
-
-    function insertPromptPreset() {
-      const promptInput = document.getElementById('ai-prompt-input');
-      const presets = {
-        new_idea: 'Vorrei costruire un portatelefono/organizer da scrivania ad incastro in compensato di betulla da 4mm, con incisione decorativa sul frontale. Dimensioni circa 18x12cm.',
-        improve_project: 'Calcola i tagli esatti, l’ordine di assemblaggio, le grane di carteggiatura e i parametri consigliati per i miei attrezzi.',
-        unblock: 'Il legno tende a scheggiarsi lungo le curve strette del traforo e gli incastri sono leggermente troppo stretti: come risolvo senza rifare il pezzo?'
-      };
-      promptInput.value = presets[currentWizardGoal] || presets.new_idea;
-    }
-
     function openAiForCurrentProject() {
       const proj = appState.projects.find(p => p.id === currentProjectId);
       if (!proj) return;
-      openAiWizard(2);
-      selectWizardGoal('improve_project');
-      document.getElementById('ai-target-project').value = proj.id;
-      document.getElementById('ai-prompt-input').value = `Progetto: ${proj.name}. ${proj.description || ''} ${proj.notes ? 'Situazione attuale: ' + proj.notes : ''}. Generami la distinta base completa, i passaggi di lavorazione con i miei attrezzi e uno schema tecnico quotato.`;
+      openAiWizard({
+        goal: 'improve_project',
+        targetProjectId: proj.id,
+        step: 2,
+        prompt: `Progetto: ${proj.name}. ${proj.description || ''} ${proj.notes ? 'Situazione attuale: ' + proj.notes : ''}. Generami la distinta base completa, i passaggi di lavorazione con i miei attrezzi e uno schema tecnico quotato.`
+      });
     }
 
     function triggerUnblockAI() {
       const proj = appState.projects.find(p => p.id === currentProjectId);
       if (!proj) return;
-      openAiWizard(2);
-      selectWizardGoal('unblock');
-      document.getElementById('ai-target-project').value = proj.id;
-      document.getElementById('ai-prompt-input').value = `AIUTO SBLOCCO RAPIDO per "${proj.name}".\nDescrizione: ${proj.description || ''}\nProblema riscontrato / Punto di blocco: ${proj.notes || 'Ho difficoltà nel taglio/assemblaggio e non voglio abbandonare il progetto.'}\nDammi una soluzione pratica passo-passo usando SOLO gli attrezzi disponibili nel mio laboratorio, con trucchi per non spaccare o scheggiare il legno e uno schema visivo chiarificatore.`;
-      showToast('Controlla i dettagli e premi "Genera Piano di Lavoro"', 'sos');
+      openAiWizard({
+        goal: 'unblock',
+        targetProjectId: proj.id,
+        step: 2,
+        prompt: `AIUTO SBLOCCO RAPIDO per "${proj.name}".\nDescrizione: ${proj.description || ''}\nProblema riscontrato / Punto di blocco: ${proj.notes || 'Ho difficoltà nel taglio/assemblaggio e non voglio abbandonare il progetto.'}\nDammi una soluzione pratica passo-passo usando SOLO gli attrezzi disponibili nel mio laboratorio, con trucchi per non spaccare o scheggiare il legno e uno schema visivo chiarificatore.`
+      });
     }
 
     function handleAiImageUpload(event) {
@@ -2588,7 +2341,6 @@
         document.getElementById('ai-image-preview').src = dataUrl;
         document.getElementById('ai-image-placeholder').classList.add('hidden');
         document.getElementById('ai-image-preview-wrap').classList.remove('hidden');
-        syncAiSelectorControls();
       };
       reader.readAsDataURL(file);
     }
@@ -2599,7 +2351,6 @@
       document.getElementById('ai-image-input').value = '';
       document.getElementById('ai-image-preview-wrap').classList.add('hidden');
       document.getElementById('ai-image-placeholder').classList.remove('hidden');
-      syncAiSelectorControls();
     }
 
     async function fetchWithBackoff(url, options, maxRetries = 2) {
@@ -2635,7 +2386,7 @@
         .map(t => `- ${t.name} [ATTUALMENTE NON DISPONIBILE / IN MANUTENZIONE]`)
         .join('\n');
 
-      return `Sei un Maestro Falegname, liutaio ed esperto di traforo, incisione laser e lavorazioni del legno di precisione.
+      return `Sei un Maestro Falegname, liutaio ed esperto di traforo, incisione laser e lavorazioni fai-da-te del legno di precisione.
 Il tuo compito è aiutare un hobbista ad organizzare e portare a termine i suoi progetti evitando frustrazione, errori di taglio e abbandoni.
 
 ATTREZZI REALI PRESENTI NEL LABORATORIO DELL'UTENTE:
@@ -2663,11 +2414,11 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
 }`;
     }
 
-    async function callGeminiProvider(userPrompt, systemInstruction, modelOverride = null) {
+    async function callGeminiProvider(userPrompt, systemInstruction) {
       const s = appState.aiSettings;
       if (!s.geminiKey) throw new Error('Chiave API Gemini non configurata');
 
-      const model = modelOverride || s.geminiModel || 'gemini-3.8-flash';
+      const model = s.geminiModel || 'gemini-3.8-flash';
       const parts = [{
         text: userPrompt || 'Analizza questo schizzo o foto di riferimento e crea un progetto completo di falegnameria/traforo calibrato sui miei attrezzi.'
       }];
@@ -2725,11 +2476,11 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       return { parsed: JSON.parse(rawText), usedProvider: 'Google Gemini', usedModel: model };
     }
 
-    async function callGroqProvider(userPrompt, systemInstruction, modelOverride = null) {
+    async function callGroqProvider(userPrompt, systemInstruction) {
       const s = appState.aiSettings;
       if (!s.groqKey) throw new Error('Chiave API Groq non configurata');
 
-      let model = modelOverride || s.groqCustomModel || s.groqModel || 'qwen/qwen3.8-27b';
+      let model = s.groqCustomModel || s.groqModel || 'qwen/qwen3.8-27b';
       const hasImage = Boolean(aiUploadedBase64);
 
       if (hasImage && !isGroqModelVisionCapable(model)) {
@@ -2780,7 +2531,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       const titleMatch = (userPrompt || '').slice(0, 48).trim();
       return {
         projectTitle: titleMatch ? `Progetto: ${titleMatch}` : 'Scatola ad Incastro in Betulla 4mm (Demo)',
-        summary: 'Modalità Demo attiva (nessuna chiave API inserita). Configura Google Gemini o Groq in "Impostazioni" per ottenere piani su misura e analisi reali delle tue foto.',
+        summary: 'Modalità Demo attiva (nessuna chiave API inserita). Configura Google Gemini o Groq nelle Impostazioni per ottenere piani su misura e analisi reali delle tue foto.',
         antiErrorTips: [
           'Applica nastro carta da carrozziere lungo la linea di taglio prima di usare il seghetto da traforo per evitare scheggiature.',
           'Fai sempre una prova d’incastro a secco prima di stendere la colla vinilica D3.',
@@ -2803,7 +2554,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
           <rect x="65" y="75" width="100" height="80" fill="#FAF6F0" stroke="#A66131" stroke-width="1.5" stroke-dasharray="4,3"/>
           <text x="225" y="65" font-family="sans-serif" font-size="12" font-weight="bold" fill="#5A3421">ANTEPRIMA DEMO</text>
           <text x="225" y="90" font-family="sans-serif" font-size="10" fill="#6D3E25">Inserisci chiave Gemini o Groq</text>
-          <text x="225" y="108" font-family="sans-serif" font-size="10" fill="#6D3E25">in Impostazioni → API & Backup</text>
+          <text x="225" y="108" font-family="sans-serif" font-size="10" fill="#6D3E25">nelle Impostazioni (icona ingranaggio)</text>
           <text x="225" y="126" font-family="sans-serif" font-size="10" fill="#6D3E25">per schemi tecnici personalizzati.</text>
         </svg>`
       };
@@ -2816,6 +2567,8 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         return;
       }
 
+      goToWizardStep(3);
+
       const s = appState.aiSettings;
       const hasGem = Boolean(s.geminiKey);
       const hasGroq = Boolean(s.groqKey);
@@ -2823,9 +2576,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       const btn = document.getElementById('ai-generate-btn');
       const outputEl = document.getElementById('ai-output-container');
 
-      goToWizardStep(3);
-      btn.disabled = true;
-      btn.classList.add('opacity-70');
+      if (btn) btn.disabled = true;
       outputEl.innerHTML = `
         <div class="text-center py-12 space-y-4">
           <div class="w-12 h-12 border-4 border-wood-200 border-t-wood-600 rounded-full animate-spin mx-auto"></div>
@@ -2837,39 +2588,33 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       `;
 
       if (!hasGem && !hasGroq) {
-        await new Promise(r => setTimeout(r, 600));
+        await new Promise(r => setTimeout(r, 500));
         const demoRes = generateDemoFallbackPlan(userPrompt);
         lastAiGeneratedResult = demoRes;
-        renderAiResult(demoRes, { usedProvider: 'Modalità Demo', usedModel: 'Nessuna API Key', fallbackNote: 'Configura Gemini o Groq in Impostazioni per l’AI reale.' });
-        btn.disabled = false;
-        btn.classList.remove('opacity-70');
+        renderAiResult(demoRes);
+        if (btn) btn.disabled = false;
         return;
       }
 
       const systemInstruction = buildWoodcraftSystemPrompt();
       const hasImage = Boolean(aiUploadedBase64);
-      const mode = s.providerMode || 'auto';
 
+      // Instradamento automatico intelligente
       let providerQueue = [];
-      if (mode === 'gemini') {
-        providerQueue = ['gemini'];
-        if (s.autoFallback && hasGroq) providerQueue.push('groq');
-      } else if (mode === 'groq') {
-        providerQueue = ['groq'];
-        if (s.autoFallback && hasGem) providerQueue.push('gemini');
+      if (hasImage) {
+        if (hasGem) providerQueue.push('gemini');
+        if (hasGroq) providerQueue.push('groq');
       } else {
-        if (hasImage) {
-          if (hasGem) providerQueue.push('gemini');
-          if (hasGroq) providerQueue.push('groq');
-        } else {
-          if (hasGroq) providerQueue.push('groq');
-          if (hasGem) providerQueue.push('gemini');
-        }
+        if (hasGroq) providerQueue.push('groq');
+        if (hasGem) providerQueue.push('gemini');
+      }
+
+      if (s.autoFallback === false && providerQueue.length > 1) {
+        providerQueue = [providerQueue[0]];
       }
 
       let finalResult = null;
       let lastError = null;
-      let fallbackNote = '';
 
       for (let i = 0; i < providerQueue.length; i++) {
         const provider = providerQueue[i];
@@ -2879,9 +2624,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
           } else {
             finalResult = await callGroqProvider(userPrompt, systemInstruction);
           }
-          if (i > 0) {
-            fallbackNote = `Attivato fallback automatico su ${finalResult.usedProvider} dopo errore del primo motore.`;
-          }
           break;
         } catch (err) {
           lastError = err;
@@ -2890,66 +2632,45 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
 
       if (finalResult) {
         lastAiGeneratedResult = finalResult.parsed;
-        renderAiResult(finalResult.parsed, {
-          usedProvider: finalResult.usedProvider,
-          usedModel: finalResult.usedModel,
-          fallbackNote
-        });
-        showToast(`Piano generato con ${finalResult.usedProvider}!`, 'auto_awesome');
+        renderAiResult(finalResult.parsed);
+        showToast('Piano tecnico generato!', 'auto_awesome');
       } else {
         outputEl.innerHTML = `
           <div class="p-6 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-center space-y-3">
             <span class="material-symbols-rounded text-3xl text-red-600">error</span>
             <h4 class="font-bold text-red-800 dark:text-red-300">Errore chiamata API AI</h4>
             <p class="text-xs text-red-700 dark:text-red-400 max-w-md mx-auto">${escapeHtml(lastError?.message || 'Verifica chiave API e connessione internet.')}</p>
-            <button onclick="switchTab('settings')" class="px-4 py-2 rounded-full bg-red-600 text-white text-xs font-bold">
+            <button onclick="closeAiWizard(); switchTab('settings');" class="px-4 py-2 rounded-full bg-red-600 text-white text-xs font-bold">
               Controlla Chiavi in Impostazioni
             </button>
           </div>
         `;
       }
 
-      btn.disabled = false;
-      btn.classList.remove('opacity-70');
+      if (btn) btn.disabled = false;
     }
 
-    function renderAiResult(res, meta = {}) {
+    function renderAiResult(res) {
       const outputEl = document.getElementById('ai-output-container');
       const targetVal = document.getElementById('ai-target-project').value;
       const actionLabel = targetVal === 'new'
         ? 'Crea Progetto + Importa Distinta & Guida'
-        : 'Importa Distinta & Guida nel Progetto Selezionato';
-
-      const engineBadge = meta.usedProvider
-        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
-            <span class="material-symbols-rounded text-[13px]">memory</span>
-            ${escapeHtml(meta.usedProvider)} • <code>${escapeHtml(meta.usedModel || '')}</code>
-           </span>`
-        : '';
+        : 'Importa Distinta & Guida nel Progetto';
 
       outputEl.innerHTML = `
         <div class="space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200 dark:border-stone-800">
             <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-wood-600 dark:text-wood-400">Piano Tecnico Pronto</span>
-                ${engineBadge}
-              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-wood-600 dark:text-wood-400">Piano Tecnico Pronto</span>
               <h3 class="font-display text-xl font-bold">${escapeHtml(res.projectTitle)}</h3>
             </div>
-            <button onclick="applyAiResultToProject()" class="m3-btn px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm shrink-0">
+            <button onclick="applyAiResultToProject()" class="m3-btn px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shrink-0">
               <span class="material-symbols-rounded text-[18px]">playlist_add_check</span>
               <span>${actionLabel}</span>
             </button>
           </div>
 
-          ${meta.fallbackNote ? `
-            <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
-              ℹ️ ${escapeHtml(meta.fallbackNote)}
-            </div>
-          ` : ''}
-
-          <div class="p-3.5 rounded-2xl bg-wood-50 dark:bg-wood-950/40 border border-wood-200/80 dark:border-wood-900 text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-wood-50 dark:bg-wood-950/40 border border-wood-200 dark:border-wood-900 text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
             <strong>💡 Strategia del Maestro:</strong> ${escapeHtml(res.summary)}
           </div>
 
@@ -2961,7 +2682,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
           ` : ''}
 
           ${res.antiErrorTips && res.antiErrorTips.length ? `
-            <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 space-y-2">
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 space-y-2">
               <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                 <span class="material-symbols-rounded text-[16px]">shield</span>
                 Trucchi Anti-Errore & Anti-Scheggiatura
@@ -2976,7 +2697,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
             <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Sequenza Passo-Passo (Calibrata sui tuoi attrezzi)</h4>
             <ol class="space-y-2 text-sm text-stone-700 dark:text-stone-300">
               ${(res.steps || []).map((step, idx) => `
-                <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-surface-lightContainer/70 dark:bg-surface-darkContainer/70">
+                <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-surface-lightContainer dark:bg-surface-darkContainer">
                   <span class="w-6 h-6 rounded-full bg-wood-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
                   <span class="text-xs sm:text-sm leading-relaxed">${escapeHtml(step)}</span>
                 </li>
@@ -3019,6 +2740,8 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         svgDiagram: lastAiGeneratedResult.svgDiagram || ''
       };
 
+      closeAiWizard();
+
       if (targetId === 'new') {
         const newProj = {
           id: 'p_ai_' + Date.now(),
@@ -3033,7 +2756,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         };
         appState.projects.unshift(newProj);
         saveState();
-        closeAiWizard();
         openProjectDetail(newProj.id);
         showToast('Nuovo progetto creato con distinta e schema!', 'check_circle');
       } else {
@@ -3044,14 +2766,13 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         if (proj.status === 'blocked') proj.status = 'in_progress';
         proj.updatedAt = Date.now();
         saveState();
-        closeAiWizard();
         openProjectDetail(proj.id);
         showToast('Distinta e guida AI aggiunte al progetto!', 'check_circle');
       }
     }
 
     /* =========================================================
-       9. BACKUP JSON (EXPORT / IMPORT) & UTILS
+       11. BACKUP JSON (EXPORT / IMPORT) & UTILS
     ========================================================== */
     function exportDataJson() {
       const safeExport = {
@@ -3060,7 +2781,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         theme: appState.theme,
         palette: appState.palette,
         aiPreferences: {
-          providerMode: appState.aiSettings.providerMode,
           geminiModel: appState.aiSettings.geminiModel,
           groqModel: appState.aiSettings.groqModel,
           groqCustomModel: appState.aiSettings.groqCustomModel,
@@ -3128,6 +2848,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
     let toastTimer = null;
     function showToast(message, iconName = 'info') {
       const snackbar = document.getElementById('snackbar');
+      if (!snackbar) return;
       document.getElementById('snackbar-text').textContent = message;
       document.getElementById('snackbar-icon').textContent = iconName;
 
@@ -3152,7 +2873,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
     }
 
     /* =========================================================
-       10. INIZIALIZZAZIONE ALL'AVVIO
+       12. INIZIALIZZAZIONE ALL'AVVIO
     ========================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
