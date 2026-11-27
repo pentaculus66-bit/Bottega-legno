@@ -558,10 +558,17 @@
 
       <!-- Info PWA GitHub Pages & Download Icone -->
       <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200/80 dark:border-stone-800 space-y-4">
-        <h3 class="font-display font-bold text-base">Installazione Nativa (GitHub Pages / WebAPK senza icona Chrome)</h3>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base">Installazione Nativa Android (WebAPK senza badge Chrome)</h3>
+          <button type="button" onclick="runPwaDiagnostics()" class="px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1">
+            <span class="material-symbols-rounded text-[15px]">fact_check</span>
+            <span>Verifica File PWA</span>
+          </button>
+        </div>
         <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-          Per installare <strong>Bottega Legno</strong> su Android <strong>senza il badge di Chrome</strong>, carica nella stessa cartella del tuo repository GitHub: <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code> e le due icone PNG generabili qui sotto.
+          Per far sì che Chrome su Android installi l'app nativa senza badge, nella cartella principale del repository GitHub devono essere presenti esattamente questi <strong>5 file</strong>: <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>icon-192.png</code> e <code>icon-512.png</code>.
         </p>
+        <div id="pwa-diagnostics-box" class="hidden text-xs p-3.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer border border-stone-200 dark:border-stone-700 space-y-1.5"></div>
         <div class="pt-1 flex flex-wrap gap-2.5">
           <button type="button" onclick="downloadPwaIcon(192)" class="m3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-wood-100 dark:bg-wood-900/50 text-wood-800 dark:text-wood-200 hover:bg-wood-200 flex items-center gap-1.5">
             <span class="material-symbols-rounded text-[16px]">image</span>
@@ -1058,13 +1065,41 @@
     function initPwaSetup() {
       try {
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+          navigator.serviceWorker.register('sw.js').catch(() => {
             // Fallback silenzioso in anteprima locale
           });
         }
       } catch (err) {
         console.debug('PWA init info:', err);
       }
+    }
+
+    async function runPwaDiagnostics() {
+      const box = document.getElementById('pwa-diagnostics-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      box.innerHTML = 'Controllo file su server in corso...';
+
+      const filesToCheck = ['manifest.json', 'sw.js', 'icon-192.png', 'icon-512.png'];
+      const results = [];
+
+      for (const file of filesToCheck) {
+        try {
+          const res = await fetch(file, { cache: 'no-store' });
+          results.push(res.ok
+            ? `<div class="text-emerald-700 dark:text-emerald-300 font-semibold">✅ <code>${file}</code> trovato (HTTP ${res.status})</div>`
+            : `<div class="text-red-600 dark:text-red-400 font-semibold">❌ <code>${file}</code> MANCANTE (HTTP ${res.status}) → Caricalo su GitHub!</div>`
+          );
+        } catch (e) {
+          results.push(`<div class="text-red-600 dark:text-red-400 font-semibold">❌ <code>${file}</code> non raggiungibile</div>`);
+        }
+      }
+
+      const swActive = ('serviceWorker' in navigator && navigator.serviceWorker.controller)
+        ? '<div class="text-emerald-700 dark:text-emerald-300 font-semibold">✅ Service Worker attivo e in controllo della pagina</div>'
+        : '<div class="text-amber-700 dark:text-amber-300 font-semibold">⚠️ Service Worker non ancora attivo (ricarica la pagina 1 volta dopo aver caricato sw.js)</div>';
+
+      box.innerHTML = results.join('') + `<div class="pt-1 border-t border-stone-200 dark:border-stone-700">${swActive}</div>`;
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
