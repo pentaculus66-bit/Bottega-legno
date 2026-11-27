@@ -4,11 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Bottega Legno • WoodCraft Studio</title>
-  <meta name="theme-color" content="#7C5800" id="meta-theme-color" />
+  <meta name="theme-color" content="#A66131" id="meta-theme-color" />
   <meta name="description" content="Gestione progetti di falegnameria, traforo, incisione laser, distinte base e assistente AI artigiano." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bottega Legno" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans + Material Symbols Rounded -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -132,7 +135,7 @@
 <body class="bg-surface-light text-stone-900 dark:bg-surface-dark dark:text-stone-100 min-h-screen flex flex-col selection:bg-wood-300 selection:text-stone-900">
 
   <!-- =========================================================
-       TOP APP BAR (Material Design 3)
+       TOP APP BAR (Material Design 3 - Solo Icone)
   ========================================================== -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-surface-light/90 dark:bg-surface-dark/90 border-b border-stone-200/70 dark:border-stone-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -151,14 +154,10 @@
         </div>
       </div>
 
-      <!-- Desktop Navigation Pills -->
       <!-- Desktop Navigation Pills (Solo Icone per massima compatibilità) -->
       <nav class="hidden md:flex items-center bg-surface-lightContainer dark:bg-surface-darkContainer p-1.5 rounded-full border border-stone-200/60 dark:border-stone-800 gap-1">
         <button onclick="switchTab('projects')" id="nav-desk-projects" title="I Tuoi Progetti" aria-label="I Tuoi Progetti" class="nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all">
           <span class="material-symbols-rounded text-[20px]">dashboard</span>
-        </button>
-        <button onclick="switchTab('ai')" id="nav-desk-ai" title="Maestro Falegname AI" aria-label="Maestro Falegname AI" class="nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all">
-          <span class="material-symbols-rounded text-[20px]">auto_awesome</span>
         </button>
         <button onclick="switchTab('tools')" id="nav-desk-tools" title="I Miei Attrezzi" aria-label="I Miei Attrezzi" class="nav-desk-btn w-10 h-10 rounded-full flex items-center justify-center transition-all">
           <span class="material-symbols-rounded text-[20px]">handyman</span>
@@ -321,117 +320,6 @@
     </section>
 
     <!-- *********************************************************
-         VIEW 3: MAESTRO AI FALEGNAME & ANALISI VISIVA
-    ********************************************************** -->
-    <section id="view-ai" class="hidden space-y-6">
-      <div class="rounded-m3 bg-gradient-to-br from-wood-700 via-wood-800 to-stone-900 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
-        <div class="relative z-10 max-w-2xl space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-wood-100">
-            <span class="material-symbols-rounded text-[16px]">auto_awesome</span>
-            <span>Assistente Artigiano Calibrato sul Tuo Laboratorio</span>
-          </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold">Progetta con il Maestro Falegname AI</h2>
-          <p class="text-sm text-wood-100/90 leading-relaxed">
-            Descrivi la tua idea oppure carica una <strong>foto di un oggetto simile / schizzo su carta</strong>. L'AI controllerà automaticamente i <span id="ai-tools-count-badge" class="underline font-bold">tuoi attrezzi</span> per creare la distinta base, la guida passo-passo e uno schema tecnico quotato.
-          </p>
-        </div>
-        <span class="material-symbols-rounded text-[140px] text-white/5 absolute -right-4 -bottom-6 pointer-events-none">architecture</span>
-      </div>
-
-      <!-- Form Input AI -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 space-y-4">
-          <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200/80 dark:border-stone-800 shadow-sm space-y-4">
-            
-            <div>
-              <label class="block text-sm font-bold mb-1.5">1. Foto ispirazione o schizzo (opzionale)</label>
-              <div id="ai-dropzone" onclick="document.getElementById('ai-image-input').click()" class="cursor-pointer border-2 border-dashed border-stone-300 dark:border-stone-700 hover:border-wood-500 rounded-2xl p-4 text-center transition-colors bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50">
-                <input type="file" id="ai-image-input" accept="image/*" class="hidden" onchange="handleAiImageUpload(event)" />
-                <div id="ai-image-placeholder" class="space-y-1.5 py-2">
-                  <span class="material-symbols-rounded text-3xl text-wood-600 dark:text-wood-400">add_a_photo</span>
-                  <p class="text-xs font-semibold">Tocca per scattare una foto o caricare uno schizzo</p>
-                  <p class="text-[11px] text-stone-500">Appunti su carta, foto di riferimento, disegni</p>
-                </div>
-                <div id="ai-image-preview-wrap" class="hidden relative">
-                  <img id="ai-image-preview" alt="Anteprima schizzo" class="max-h-48 mx-auto rounded-xl object-contain" />
-                  <button type="button" onclick="clearAiImage(event)" class="mt-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-semibold">
-                    Rimuovi immagine
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold mb-1.5">2. Descrivi il progetto o il problema</label>
-              <textarea id="ai-prompt-input" rows="5" placeholder="Es: Vorrei realizzare una lampada da comodino ad incastro in compensato di betulla da 4mm con motivi geometrici traforati, alta circa 22cm. Oppure: ho questo schizzo, come posso tagliarlo senza scheggiare gli angoli interni?" class="w-full rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer p-3.5 text-sm border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold mb-1.5">3. Collega a un progetto esistente (opzionale)</label>
-              <select id="ai-target-project" class="w-full rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer px-3.5 py-2.5 text-sm border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
-                <option value="new">✨ Crea un NUOVO progetto dalla risposta</option>
-                <!-- Popolato con i progetti esistenti -->
-              </select>
-            </div>
-
-            <!-- Selettore Motore AI Multi-Provider -->
-            <div class="p-3.5 rounded-2xl bg-surface-lightContainer/80 dark:bg-surface-darkContainer/80 border border-stone-200/80 dark:border-stone-700 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <label class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 flex items-center gap-1">
-                  <span class="material-symbols-rounded text-[16px] text-wood-600 dark:text-wood-400">smart_toy</span>
-                  Motore AI Attivo
-                </label>
-                <button type="button" onclick="switchTab('settings')" class="text-[11px] font-bold text-wood-700 dark:text-wood-300 hover:underline flex items-center gap-0.5">
-                  <span class="material-symbols-rounded text-[14px]">key</span>
-                  <span>Chiavi API</span>
-                </button>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <select id="ai-provider-select" onchange="onAiProviderSelectChange()" class="w-full rounded-xl bg-surface-lightCard dark:bg-surface-darkCard px-3 py-2 text-xs font-semibold border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
-                  <option value="auto">⚡ Auto (Smart + Fallback)</option>
-                  <option value="gemini">✨ Google Gemini</option>
-                  <option value="groq">🚀 Groq (Ultra-rapido)</option>
-                </select>
-
-                <select id="ai-model-override" onchange="onAiModelOverrideChange()" class="w-full rounded-xl bg-surface-lightCard dark:bg-surface-darkCard px-3 py-2 text-xs font-semibold border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
-                  <!-- Popolato dinamicamente -->
-                </select>
-              </div>
-
-              <div id="ai-routing-hint" class="text-[11px] text-stone-500 dark:text-stone-400 leading-snug">
-                <!-- Hint dinamico su chiavi configurate e instradamento -->
-              </div>
-            </div>
-
-            <button id="ai-generate-btn" onclick="runWoodcraftAI()" class="m3-btn w-full py-3.5 px-5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
-              <span class="material-symbols-rounded text-[20px]">psychology</span>
-              <span>Analizza e Genera Piano di Lavoro</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Output AI -->
-        <div class="lg:col-span-7">
-          <div id="ai-output-container" class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 border border-stone-200/80 dark:border-stone-800 shadow-sm min-h-[340px] flex flex-col justify-center">
-            <div class="text-center max-w-md mx-auto space-y-3 py-8">
-              <div class="w-14 h-14 rounded-2xl bg-wood-100 dark:bg-wood-900/40 text-wood-600 dark:text-wood-300 flex items-center justify-center mx-auto">
-                <span class="material-symbols-rounded text-3xl">carpenter</span>
-              </div>
-              <h3 class="font-display font-bold text-lg">Pronto in Bottega</h3>
-              <p class="text-sm text-stone-500 dark:text-stone-400">
-                Inserisci una descrizione o uno schizzo a sinistra. Riceverai:
-                <br/>• <strong>Distinta Base (BOM)</strong> importabile con 1 clic
-                <br/>• <strong>Sequenza di taglio</strong> ottimizzata per i tuoi attrezzi
-                <br/>• <strong>Schema tecnico SVG quotato</strong> per i passaggi complessi
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- *********************************************************
          VIEW 4: INVENTARIO "I MIEI ATTREZZI" (LABORATORIO)
     ********************************************************** -->
     <section id="view-tools" class="hidden space-y-6">
@@ -456,13 +344,13 @@
     </section>
 
     <!-- *********************************************************
-         VIEW 5: IMPOSTAZIONI API (GEMINI & GROQ) & BACKUP
+         VIEW 5: IMPOSTAZIONI API (GEMINI & GROQ), COLORI & BACKUP
     ********************************************************** -->
     <section id="view-settings" class="hidden space-y-6 max-w-4xl mx-auto">
       <div>
         <h2 class="font-display text-2xl font-bold">Aspetto, Motore AI & Backup</h2>
         <p class="text-sm text-stone-600 dark:text-stone-400">
-          Personalizza i colori dell'app, configura le chiavi gratuite <strong>Google Gemini</strong> e <strong>Groq</strong>, ed esporta i tuoi dati.
+          Personalizza i colori dell'app, configura le chiavi gratuite <strong>Google Gemini</strong> e <strong>Groq</strong>, scarica le icone PWA ed esporta i tuoi dati.
         </p>
       </div>
 
@@ -475,7 +363,7 @@
             </div>
             <div>
               <h3 class="font-display font-bold text-base">Colore Tema Material You</h3>
-              <p class="text-xs text-stone-500 dark:text-stone-400">Scegli la tonalità dell'interfaccia e dell'icona app.</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Scegli la tonalità dell'interfaccia e delle icone scaricabili.</p>
             </div>
           </div>
           <button type="button" onclick="toggleTheme()" class="px-3.5 py-1.5 rounded-full bg-surface-lightContainer dark:bg-surface-darkContainer text-xs font-bold flex items-center gap-1.5 border border-stone-200 dark:border-stone-700">
@@ -668,15 +556,23 @@
         </div>
       </div>
 
-      <!-- Info PWA & Reset -->
+      <!-- Info PWA GitHub Pages & Download Icone -->
       <div class="rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-6 border border-stone-200/80 dark:border-stone-800 space-y-4">
-        <h3 class="font-display font-bold text-base">Installazione App & Manutenzione</h3>
+        <h3 class="font-display font-bold text-base">Installazione Nativa (GitHub Pages / WebAPK senza icona Chrome)</h3>
         <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-          Per installare <strong>Bottega Legno</strong> come app nativa su Android o PC: apri il menu del browser (⋮) e seleziona <em>"Installa app"</em> o <em>"Aggiungi a schermata Home"</em>.
+          Per installare <strong>Bottega Legno</strong> su Android <strong>senza il badge di Chrome</strong>, carica nella stessa cartella del tuo repository GitHub: <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code> e le due icone PNG generabili qui sotto.
         </p>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100">
-            Ripristina Dati Iniziali di Esempio
+        <div class="pt-1 flex flex-wrap gap-2.5">
+          <button type="button" onclick="downloadPwaIcon(192)" class="m3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-wood-100 dark:bg-wood-900/50 text-wood-800 dark:text-wood-200 hover:bg-wood-200 flex items-center gap-1.5">
+            <span class="material-symbols-rounded text-[16px]">image</span>
+            <span>Scarica icon-192.png</span>
+          </button>
+          <button type="button" onclick="downloadPwaIcon(512)" class="m3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-wood-100 dark:bg-wood-900/50 text-wood-800 dark:text-wood-200 hover:bg-wood-200 flex items-center gap-1.5">
+            <span class="material-symbols-rounded text-[16px]">image</span>
+            <span>Scarica icon-512.png</span>
+          </button>
+          <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100">
+            Ripristina Dati Iniziali
           </button>
         </div>
       </div>
@@ -685,39 +581,209 @@
   </main>
 
   <!-- =========================================================
+       FLOATING ACTION BUTTON (FAB) • WIZARD MAESTRO FALEGNAME AI
+  ========================================================== -->
+  <button onclick="openAiWizard()" title="Apri Wizard Maestro Falegname AI" aria-label="Apri Wizard Maestro Falegname AI" class="m3-btn fixed bottom-20 md:bottom-7 right-4 sm:right-7 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-wood-500 to-wood-700 hover:from-wood-600 hover:to-wood-800 text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all ring-4 ring-surface-light/80 dark:ring-surface-dark/80">
+    <span class="material-symbols-rounded text-[28px] sm:text-[30px]">auto_awesome</span>
+  </button>
+
+  <!-- =========================================================
        BOTTOM NAVIGATION BAR (Mobile Material You)
   ========================================================== -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-lightContainer/95 dark:bg-surface-darkContainer/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800 px-2 py-1.5">
-    <div class="grid grid-cols-4 gap-1">
+    <div class="grid grid-cols-3 gap-1">
       <button onclick="switchTab('projects')" id="nav-mob-projects" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-4 py-1 rounded-full transition-colors">
+        <span class="nav-pill px-5 py-1 rounded-full transition-colors">
           <span class="material-symbols-rounded text-[22px]">dashboard</span>
         </span>
         <span class="text-[11px] font-semibold mt-0.5">Progetti</span>
       </button>
 
-      <button onclick="switchTab('ai')" id="nav-mob-ai" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-4 py-1 rounded-full transition-colors">
-          <span class="material-symbols-rounded text-[22px]">auto_awesome</span>
-        </span>
-        <span class="text-[11px] font-semibold mt-0.5">Maestro AI</span>
-      </button>
-
       <button onclick="switchTab('tools')" id="nav-mob-tools" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-4 py-1 rounded-full transition-colors">
+        <span class="nav-pill px-5 py-1 rounded-full transition-colors">
           <span class="material-symbols-rounded text-[22px]">handyman</span>
         </span>
         <span class="text-[11px] font-semibold mt-0.5">Attrezzi</span>
       </button>
 
       <button onclick="switchTab('settings')" id="nav-mob-settings" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
-        <span class="nav-pill px-4 py-1 rounded-full transition-colors">
+        <span class="nav-pill px-5 py-1 rounded-full transition-colors">
           <span class="material-symbols-rounded text-[22px]">tune</span>
         </span>
-        <span class="text-[11px] font-semibold mt-0.5">API & Backup</span>
+        <span class="text-[11px] font-semibold mt-0.5">Impostazioni</span>
       </button>
     </div>
   </nav>
+
+  <!-- =========================================================
+       WIZARD MODAL: MAESTRO FALEGNAME AI (3 STEP)
+  ========================================================== -->
+  <div id="modal-ai-wizard" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-surface-lightCard dark:bg-surface-darkCard w-full max-w-2xl rounded-m3 border border-stone-200 dark:border-stone-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      
+      <!-- Header Wizard -->
+      <div class="px-5 sm:px-6 pt-5 pb-4 bg-gradient-to-r from-wood-700 via-wood-800 to-stone-900 text-white shrink-0 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <span class="material-symbols-rounded text-xl">auto_awesome</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg leading-tight">Maestro Falegname AI</h3>
+              <p class="text-[11px] text-wood-200">
+                Calibrato su <span id="ai-tools-count-badge" class="font-bold underline">i tuoi attrezzi</span>
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="closeAiWizard()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Chiudi Wizard">
+            <span class="material-symbols-rounded text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Stepper Indicator (3 Passaggi) -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="goToWizardStep(1)" id="wiz-ind-1" class="text-left p-2 rounded-xl bg-white/20 border border-white/30 transition-all">
+            <span class="block text-[10px] uppercase tracking-wider font-bold text-wood-200">Passo 1</span>
+            <span class="block text-xs font-bold truncate">Obiettivo & Foto</span>
+          </button>
+          <button type="button" onclick="goToWizardStep(2)" id="wiz-ind-2" class="text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-75 transition-all">
+            <span class="block text-[10px] uppercase tracking-wider font-bold text-wood-200">Passo 2</span>
+            <span class="block text-xs font-bold truncate">Idea & Motore AI</span>
+          </button>
+          <button type="button" onclick="goToWizardStep(3)" id="wiz-ind-3" class="text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-75 transition-all">
+            <span class="block text-[10px] uppercase tracking-wider font-bold text-wood-200">Passo 3</span>
+            <span class="block text-xs font-bold truncate">Piano & Distinta</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Body Wizard Scrollabile -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
+        
+        <!-- STEP 1: COSA VUOI FARE + FOTO/SCHIZZO -->
+        <div id="wizard-step-1" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">1. Tipo di supporto richiesto</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="selectWizardGoal('new_idea')" id="wiz-goal-new_idea" class="wiz-goal-card p-3.5 rounded-2xl border-2 border-wood-600 bg-wood-50 dark:bg-wood-950/40 text-left space-y-1 transition-all">
+                <span class="material-symbols-rounded text-wood-600 dark:text-wood-300">lightbulb</span>
+                <p class="text-xs font-bold">Nuova Idea</p>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400">Parti da zero o da uno schizzo</p>
+              </button>
+              <button type="button" onclick="selectWizardGoal('improve_project')" id="wiz-goal-improve_project" class="wiz-goal-card p-3.5 rounded-2xl border border-stone-200 dark:border-stone-700 bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50 text-left space-y-1 transition-all">
+                <span class="material-symbols-rounded text-wood-600 dark:text-wood-300">checklist</span>
+                <p class="text-xs font-bold">Distinta & Guida</p>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400">Pianifica un lavoro esistente</p>
+              </button>
+              <button type="button" onclick="selectWizardGoal('unblock')" id="wiz-goal-unblock" class="wiz-goal-card p-3.5 rounded-2xl border border-stone-200 dark:border-stone-700 bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50 text-left space-y-1 transition-all">
+                <span class="material-symbols-rounded text-amber-600">sos</span>
+                <p class="text-xs font-bold">Sblocca Lavoro</p>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400">Risolvi un intoppo di taglio</p>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">2. Destinazione del piano</label>
+            <select id="ai-target-project" class="w-full rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer px-3.5 py-2.5 text-sm border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
+              <option value="new">✨ Crea un NUOVO progetto dalla risposta</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">3. Foto ispirazione o schizzo su carta (opzionale)</label>
+            <div id="ai-dropzone" onclick="document.getElementById('ai-image-input').click()" class="cursor-pointer border-2 border-dashed border-stone-300 dark:border-stone-700 hover:border-wood-500 rounded-2xl p-4 text-center transition-colors bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50">
+              <input type="file" id="ai-image-input" accept="image/*" class="hidden" onchange="handleAiImageUpload(event)" />
+              <div id="ai-image-placeholder" class="space-y-1 py-2">
+                <span class="material-symbols-rounded text-3xl text-wood-600 dark:text-wood-400">add_a_photo</span>
+                <p class="text-xs font-semibold">Tocca per scattare una foto o caricare uno schizzo</p>
+                <p class="text-[11px] text-stone-500">Appunti, foto di oggetti simili, disegni quotati</p>
+              </div>
+              <div id="ai-image-preview-wrap" class="hidden relative">
+                <img id="ai-image-preview" alt="Anteprima schizzo" class="max-h-44 mx-auto rounded-xl object-contain" />
+                <button type="button" onclick="clearAiImage(event)" class="mt-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-semibold">
+                  Rimuovi immagine
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: DESCRIZIONE DETTAGLIATA & SCELTA MOTORE AI -->
+        <div id="wizard-step-2" class="hidden space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-stone-500">Descrivi misure, legname o il problema *</label>
+              <button type="button" onclick="insertPromptPreset()" class="text-[11px] font-bold text-wood-700 dark:text-wood-300 hover:underline">
+                + Suggerimento rapido
+              </button>
+            </div>
+            <textarea id="ai-prompt-input" rows="5" placeholder="Es: Vorrei realizzare una lampada da comodino ad incastro in compensato di betulla da 4mm con motivi geometrici traforati, alta circa 22cm..." class="w-full rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer p-3.5 text-sm border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500"></textarea>
+          </div>
+
+          <!-- Selettore Motore AI Multi-Provider -->
+          <div class="p-3.5 rounded-2xl bg-surface-lightContainer/80 dark:bg-surface-darkContainer/80 border border-stone-200/80 dark:border-stone-700 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 flex items-center gap-1">
+                <span class="material-symbols-rounded text-[16px] text-wood-600 dark:text-wood-400">smart_toy</span>
+                Motore AI (Gemini / Groq)
+              </label>
+              <button type="button" onclick="closeAiWizard(); switchTab('settings');" class="text-[11px] font-bold text-wood-700 dark:text-wood-300 hover:underline flex items-center gap-0.5">
+                <span class="material-symbols-rounded text-[14px]">key</span>
+                <span>Gestisci Chiavi API</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="ai-provider-select" onchange="onAiProviderSelectChange()" class="w-full rounded-xl bg-surface-lightCard dark:bg-surface-darkCard px-3 py-2 text-xs font-semibold border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
+                <option value="auto">⚡ Auto (Smart + Fallback)</option>
+                <option value="gemini">✨ Google Gemini</option>
+                <option value="groq">🚀 Groq (Ultra-rapido)</option>
+              </select>
+
+              <select id="ai-model-override" onchange="onAiModelOverrideChange()" class="w-full rounded-xl bg-surface-lightCard dark:bg-surface-darkCard px-3 py-2 text-xs font-semibold border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-wood-500">
+                <!-- Popolato dinamicamente -->
+              </select>
+            </div>
+
+            <div id="ai-routing-hint" class="text-[11px] text-stone-500 dark:text-stone-400 leading-snug"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3: RISULTATO, SCHEMA SVG & IMPORTAZIONE -->
+        <div id="wizard-step-3" class="hidden">
+          <div id="ai-output-container" class="min-h-[260px] flex flex-col justify-center">
+            <div class="text-center max-w-md mx-auto space-y-2 py-8">
+              <span class="material-symbols-rounded text-4xl text-wood-500">carpenter</span>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Torna al Passo 2 e avvia l'analisi per vedere qui la distinta base e lo schema tecnico.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Navigazione Wizard -->
+      <div class="px-5 sm:px-6 py-3.5 bg-surface-lightContainer/80 dark:bg-surface-darkContainer/80 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2 shrink-0">
+        <button type="button" id="wiz-prev-btn" onclick="wizardPrevStep()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold hover:bg-stone-200/70 dark:hover:bg-stone-700 flex items-center gap-1">
+          <span class="material-symbols-rounded text-[18px]">arrow_back</span>
+          <span>Indietro</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="wiz-next-btn" onclick="wizardNextStep()" class="m3-btn px-5 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-xs">
+            <span>Continua</span>
+            <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+          </button>
+
+          <button type="button" id="ai-generate-btn" onclick="runWoodcraftAI()" class="hidden m3-btn px-5 py-2.5 rounded-2xl bg-wood-600 hover:bg-wood-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
+            <span class="material-symbols-rounded text-[18px]">psychology</span>
+            <span>Genera Piano di Lavoro</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <!-- =========================================================
        MODALS (Progetto, Voce BOM, Attrezzo, Conferma, Toast)
@@ -887,13 +953,11 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT LOGIC (PWA, State, UI, Gemini AI)
+       JAVASCRIPT LOGIC (PWA, State, Palette, Gemini + Groq AI)
   ========================================================== -->
   <script>
     /* =========================================================
-       1. PWA MANIFEST DINAMICO & SERVICE WORKER INLINE
-       Risolve il requisito di installabilità immediata su Chrome
-       generando icone PNG 192x192 e 512x512 via Canvas.
+       1. PWA SERVICE WORKER & GENERATORE ICONE PNG
     ========================================================== */
     let deferredPrompt = null;
 
@@ -942,80 +1006,60 @@
       const ctx = canvas.getContext('2d');
       const pal = APP_PALETTES[appState?.palette || 'walnut'] || APP_PALETTES.walnut;
 
-      // Sfondo arrotondato con colori della palette attiva
-      const radius = size * 0.22;
+      // Sfondo pieno arrotondato per icona adattiva Android (maskable)
       const grad = ctx.createLinearGradient(0, 0, size, size);
       grad.addColorStop(0, pal[500]);
       grad.addColorStop(1, pal[800]);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Venatura circolare decorativa
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = size * 0.025;
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Pittogramma stilizzato squadra + lama da falegname
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Squadra da falegname ad L
+      const pad = size * 0.28;
+      const thick = size * 0.09;
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, thick, size * 0.44, size * 0.02);
+      ctx.roundRect(pad, pad, size * 0.44, thick, size * 0.02);
+      ctx.fill();
+
+      // Lama / Riga diagonale
+      ctx.lineWidth = size * 0.055;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.46, size * 0.68);
+      ctx.lineTo(size * 0.70, size * 0.44);
+      ctx.stroke();
+
       return canvas.toDataURL('image/png');
+    }
+
+    function downloadPwaIcon(size) {
+      const dataUrl = generateAppIconDataUrl(size);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `icon-${size}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`File icon-${size}.png scaricato!`, 'download');
     }
 
     function initPwaSetup() {
       try {
-        const icon192 = generateAppIconDataUrl(192);
-        const icon512 = generateAppIconDataUrl(512);
-
-        // Aggiungi Apple Touch Icon
-        const appleIcon = document.createElement('link');
-        appleIcon.rel = 'apple-touch-icon';
-        appleIcon.href = icon192;
-        document.head.appendChild(appleIcon);
-
-        // Crea Web App Manifest dinamico
-        const activePal = APP_PALETTES[appState?.palette || 'walnut'] || APP_PALETTES.walnut;
-        const manifestObj = {
-          name: 'Bottega Legno - WoodCraft Studio',
-          short_name: 'Bottega Legno',
-          description: 'Gestione progetti falegnameria, traforo, distinte base e assistente AI artigiano.',
-          start_url: window.location.href,
-          scope: './',
-          display: 'standalone',
-          orientation: 'any',
-          background_color: activePal.sLight,
-          theme_color: activePal[600],
-          icons: [
-            {
-              src: icon192,
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any maskable'
-            },
-            {
-              src: icon512,
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any maskable'
-            }
-          ]
-        };
-
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const linkEl = document.createElement('link');
-        linkEl.rel = 'manifest';
-        linkEl.href = manifestUrl;
-        document.head.appendChild(linkEl);
-
-        // Registra Service Worker inline via Blob se supportato
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          const swCode = `
-            const CACHE_NAME = 'bottega-legno-v1';
-            self.addEventListener('install', (e) => {
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => {
-              e.waitUntil(self.clients.claim());
-            });
-            self.addEventListener('fetch', (e) => {
-              e.respondWith(
-                fetch(e.request).catch(() => caches.match(e.request))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {
-            // Fallback silenzioso in ambienti sandbox/iframe
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+            // Fallback silenzioso in anteprima locale
           });
         }
       } catch (err) {
@@ -1023,7 +1067,6 @@
       }
     }
 
-    // Intercetta evento di installazione Chrome/Android/Desktop
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -1343,7 +1386,7 @@
 
     function switchTab(tabName) {
       currentTab = tabName;
-      const views = ['projects', 'detail', 'ai', 'tools', 'settings'];
+      const views = ['projects', 'detail', 'tools', 'settings'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle('hidden', v !== tabName);
@@ -1375,10 +1418,6 @@
 
       if (tabName === 'projects') renderProjects();
       if (tabName === 'tools') renderTools();
-      if (tabName === 'ai') {
-        populateAiProjectSelect();
-        syncAiSelectorControls();
-      }
       if (tabName === 'settings') {
         initAiSettingsUI();
         renderPaletteSelector();
@@ -1387,342 +1426,8 @@
     }
 
     /* =========================================================
-       8. INTEGRAZIONE MULTI-PROVIDER AI (GEMINI + GROQ + TEST)
+       4. DASHBOARD PROGETTI & FOCUS MODE (ANTI-ABBANDONO)
     ========================================================== */
-    function getAllGroqModels() {
-      const baseIds = new Set(GROQ_FREE_MODELS.map(m => m.id));
-      const liveExtras = (appState.aiSettings.groqLiveModels || [])
-        .filter(id => !baseIds.has(id))
-        .map(id => ({
-          id,
-          label: `${id} • Live da account Groq`,
-          vision: /vision|vl|qwen3\.8|llama-4/i.test(id),
-          desc: 'Modello rilevato dinamicamente dal tuo catalogo Groq.'
-        }));
-      return [...GROQ_FREE_MODELS, ...liveExtras];
-    }
-
-    function isGroqModelVisionCapable(modelId) {
-      const found = getAllGroqModels().find(m => m.id === modelId);
-      if (found) return found.vision;
-      return /vision|vl|qwen3\.8|llama-4/i.test(modelId || '');
-    }
-
-    function initAiSettingsUI() {
-      const s = appState.aiSettings;
-      const gemSelect = document.getElementById('setting-gemini-model');
-      const groqSelect = document.getElementById('setting-groq-model');
-      if (!gemSelect || !groqSelect) return;
-
-      gemSelect.innerHTML = GEMINI_FREE_MODELS.map(m =>
-        `<option value="${m.id}" ${s.geminiModel === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
-      ).join('');
-
-      const allGroq = getAllGroqModels();
-      groqSelect.innerHTML = allGroq.map(m =>
-        `<option value="${m.id}" ${s.groqModel === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
-      ).join('');
-
-      document.getElementById('setting-gemini-key').value = s.geminiKey || '';
-      document.getElementById('setting-groq-key').value = s.groqKey || '';
-      document.getElementById('setting-groq-custom-model').value = s.groqCustomModel || '';
-      document.getElementById('setting-auto-fallback').checked = s.autoFallback !== false;
-
-      // Aggiorna pillole stato chiavi
-      const gemPill = document.getElementById('gemini-status-pill');
-      if (s.geminiKey) {
-        gemPill.textContent = 'Chiave salvata';
-        gemPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300';
-      } else {
-        gemPill.textContent = 'Non inserita';
-        gemPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-500';
-      }
-
-      const groqPill = document.getElementById('groq-status-pill');
-      if (s.groqKey) {
-        groqPill.textContent = 'Chiave salvata';
-        groqPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300';
-      } else {
-        groqPill.textContent = 'Non inserita';
-        groqPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-500';
-      }
-
-      updateModelDescriptions();
-      syncAiSelectorControls();
-    }
-
-    function updateModelDescriptions() {
-      const gemId = document.getElementById('setting-gemini-model')?.value;
-      const gemObj = GEMINI_FREE_MODELS.find(m => m.id === gemId);
-      const gemDescEl = document.getElementById('gemini-model-desc');
-      if (gemDescEl) gemDescEl.textContent = gemObj ? gemObj.desc : '';
-
-      const groqId = document.getElementById('setting-groq-model')?.value;
-      const groqObj = getAllGroqModels().find(m => m.id === groqId);
-      const groqDescEl = document.getElementById('groq-model-desc');
-      if (groqDescEl) groqDescEl.textContent = groqObj ? groqObj.desc : '';
-    }
-
-    function saveAiSettingsFromUI() {
-      const s = appState.aiSettings;
-      s.geminiKey = (document.getElementById('setting-gemini-key')?.value || '').trim();
-      s.geminiModel = document.getElementById('setting-gemini-model')?.value || 'gemini-3.8-flash';
-      s.groqKey = (document.getElementById('setting-groq-key')?.value || '').trim();
-      s.groqModel = document.getElementById('setting-groq-model')?.value || 'qwen/qwen3.8-27b';
-      s.groqCustomModel = (document.getElementById('setting-groq-custom-model')?.value || '').trim();
-      s.autoFallback = document.getElementById('setting-auto-fallback')?.checked !== false;
-      saveState();
-      syncAiSelectorControls();
-    }
-
-    function togglePasswordVisibility(inputId, btnEl) {
-      const input = document.getElementById(inputId);
-      const icon = btnEl.querySelector('.material-symbols-rounded');
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.textContent = 'visibility_off';
-      } else {
-        input.type = 'password';
-        icon.textContent = 'visibility';
-      }
-    }
-
-    function syncAiSelectorControls() {
-      const provSelect = document.getElementById('ai-provider-select');
-      const modSelect = document.getElementById('ai-model-override');
-      const hintEl = document.getElementById('ai-routing-hint');
-      if (!provSelect || !modSelect || !hintEl) return;
-
-      const s = appState.aiSettings;
-      provSelect.value = s.providerMode || 'auto';
-
-      const activeGroqId = s.groqCustomModel || s.groqModel;
-
-      if (s.providerMode === 'gemini') {
-        modSelect.disabled = false;
-        modSelect.innerHTML = GEMINI_FREE_MODELS.map(m =>
-          `<option value="${m.id}" ${s.geminiModel === m.id ? 'selected' : ''}>${m.id}</option>`
-        ).join('');
-      } else if (s.providerMode === 'groq') {
-        modSelect.disabled = false;
-        const allGroq = getAllGroqModels();
-        let optionsHtml = allGroq.map(m =>
-          `<option value="${m.id}" ${activeGroqId === m.id ? 'selected' : ''}>${m.id}</option>`
-        ).join('');
-        if (s.groqCustomModel && !allGroq.some(m => m.id === s.groqCustomModel)) {
-          optionsHtml = `<option value="${escapeHtml(s.groqCustomModel)}" selected>${escapeHtml(s.groqCustomModel)} (Custom)</option>` + optionsHtml;
-        }
-        modSelect.innerHTML = optionsHtml;
-      } else {
-        modSelect.disabled = true;
-        modSelect.innerHTML = `<option value="auto">Instradamento intelligente</option>`;
-      }
-
-      // Aggiorna testo guida sullo stato delle chiavi
-      const hasGem = Boolean(s.geminiKey);
-      const hasGroq = Boolean(s.groqKey);
-
-      if (!hasGem && !hasGroq) {
-        hintEl.innerHTML = `<span class="text-amber-700 dark:text-amber-300 font-semibold">⚠️ Nessuna chiave API inserita:</span> verrà usata la <strong>Modalità Demo locale</strong>. Inserisci Gemini o Groq in <em>API & Backup</em>.`;
-      } else if (s.providerMode === 'auto') {
-        const parts = [];
-        if (hasGem) parts.push(`Gemini (<code>${escapeHtml(s.geminiModel)}</code>)`);
-        if (hasGroq) parts.push(`Groq (<code>${escapeHtml(activeGroqId)}</code>)`);
-        hintEl.innerHTML = `✅ Pronti: ${parts.join(' + ')}. ${aiUploadedBase64 ? 'Immagine rilevata: priorità a modello Vision.' : 'Foto → Gemini/Qwen Vision • Testo → Groq/Gemini.'}`;
-      } else if (s.providerMode === 'gemini') {
-        hintEl.innerHTML = hasGem
-          ? `✨ Userà <strong>Google Gemini</strong> (<code>${escapeHtml(s.geminiModel)}</code>) con supporto completo a testo e immagini.`
-          : `<span class="text-red-600 dark:text-red-400 font-semibold">✕ Chiave Gemini mancante.</span> Inseriscila nelle impostazioni.`;
-      } else if (s.providerMode === 'groq') {
-        const visionOk = isGroqModelVisionCapable(activeGroqId);
-        hintEl.innerHTML = hasGroq
-          ? `🚀 Userà <strong>Groq</strong> (<code>${escapeHtml(activeGroqId)}</code>). ${!visionOk && aiUploadedBase64 ? '<span class="text-amber-600 dark:text-amber-300 font-semibold">Nota: modello solo testo, l’immagine verrà ignorata o dirottata su Qwen/Gemini.</span>' : ''}`
-          : `<span class="text-red-600 dark:text-red-400 font-semibold">✕ Chiave Groq mancante.</span> Inseriscila nelle impostazioni.`;
-      }
-    }
-
-    function onAiProviderSelectChange() {
-      appState.aiSettings.providerMode = document.getElementById('ai-provider-select').value;
-      saveState();
-      syncAiSelectorControls();
-    }
-
-    function onAiModelOverrideChange() {
-      const mode = appState.aiSettings.providerMode;
-      const val = document.getElementById('ai-model-override').value;
-      if (mode === 'gemini') {
-        appState.aiSettings.geminiModel = val;
-      } else if (mode === 'groq') {
-        if (appState.aiSettings.groqCustomModel && val === appState.aiSettings.groqCustomModel) {
-          // mantiene custom
-        } else {
-          appState.aiSettings.groqCustomModel = '';
-          appState.aiSettings.groqModel = val;
-        }
-      }
-      saveState();
-      syncAiSelectorControls();
-    }
-
-    /* ---------------------------------------------------------
-       TEST DI CONNESSIONE API (GEMINI & GROQ) + FETCH LIVE GROQ
-    ---------------------------------------------------------- */
-    async function testGeminiConnection() {
-      const key = (document.getElementById('setting-gemini-key').value || '').trim();
-      const model = document.getElementById('setting-gemini-model').value || 'gemini-3.8-flash';
-      const resultBox = document.getElementById('test-result-gemini');
-      const pill = document.getElementById('gemini-status-pill');
-      const btn = document.getElementById('btn-test-gemini');
-
-      if (!key) {
-        showToast('Inserisci prima la chiave API di Google Gemini', 'warning');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.classList.add('opacity-70');
-      resultBox.classList.remove('hidden');
-      resultBox.className = 'text-xs p-3 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300';
-      resultBox.textContent = `Verifica connessione con ${model} in corso...`;
-
-      const startTime = performance.now();
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: 'Rispondi solo con: OK BOTTEGA' }] }],
-            generationConfig: { maxOutputTokens: 12, temperature: 0 }
-          })
-        });
-
-        const latency = Math.round(performance.now() - startTime);
-        const data = await resp.json();
-
-        if (!resp.ok) {
-          const errMsg = data?.error?.message || `Errore HTTP ${resp.status}`;
-          throw new Error(errMsg);
-        }
-
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'OK';
-        resultBox.className = 'text-xs p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200';
-        resultBox.innerHTML = `<strong>✅ Connessione riuscita!</strong> (${latency} ms)<br/>Modello: <code>${escapeHtml(model)}</code> • Risposta: "${escapeHtml(reply.trim())}"`;
-
-        pill.textContent = `Online (${latency}ms)`;
-        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-        showToast('Gemini API connessa correttamente!', 'check_circle');
-      } catch (err) {
-        resultBox.className = 'text-xs p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200';
-        resultBox.innerHTML = `<strong>✕ Errore Gemini API:</strong> ${escapeHtml(err.message)}`;
-        pill.textContent = 'Errore';
-        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300';
-      } finally {
-        btn.disabled = false;
-        btn.classList.remove('opacity-70');
-      }
-    }
-
-    async function testGroqConnection() {
-      const key = (document.getElementById('setting-groq-key').value || '').trim();
-      const customMod = (document.getElementById('setting-groq-custom-model').value || '').trim();
-      const model = customMod || document.getElementById('setting-groq-model').value || 'qwen/qwen3.8-27b';
-      const resultBox = document.getElementById('test-result-groq');
-      const pill = document.getElementById('groq-status-pill');
-      const btn = document.getElementById('btn-test-groq');
-
-      if (!key) {
-        showToast('Inserisci prima la chiave API di Groq (gsk_...)', 'warning');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.classList.add('opacity-70');
-      resultBox.classList.remove('hidden');
-      resultBox.className = 'text-xs p-3 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300';
-      resultBox.textContent = `Test LPU Groq con ${model} in corso...`;
-
-      const startTime = performance.now();
-      try {
-        const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${key}`
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: 'user', content: 'Rispondi solo con: OK GROQ' }],
-            max_tokens: 12,
-            temperature: 0
-          })
-        });
-
-        const latency = Math.round(performance.now() - startTime);
-        const remReq = resp.headers.get('x-ratelimit-remaining-requests');
-        const remTok = resp.headers.get('x-ratelimit-remaining-tokens');
-        const data = await resp.json();
-
-        if (!resp.ok) {
-          const errMsg = data?.error?.message || `Errore HTTP ${resp.status}`;
-          throw new Error(errMsg);
-        }
-
-        const reply = data?.choices?.[0]?.message?.content || 'OK';
-        const quotaInfo = (remReq || remTok)
-          ? `<br/>Quota residua: ${remReq ? remReq + ' req' : ''} ${remTok ? '• ' + remTok + ' token' : ''}`
-          : '';
-
-        resultBox.className = 'text-xs p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200';
-        resultBox.innerHTML = `<strong>✅ Connessione Groq riuscita!</strong> (${latency} ms)<br/>Modello: <code>${escapeHtml(model)}</code> • Risposta: "${escapeHtml(reply.trim())}"${quotaInfo}`;
-
-        pill.textContent = `Online (${latency}ms)`;
-        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-        showToast('Groq API connessa correttamente!', 'bolt');
-      } catch (err) {
-        resultBox.className = 'text-xs p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200';
-        resultBox.innerHTML = `<strong>✕ Errore Groq API:</strong> ${escapeHtml(err.message)}`;
-        pill.textContent = 'Errore';
-        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300';
-      } finally {
-        btn.disabled = false;
-        btn.classList.remove('opacity-70');
-      }
-    }
-
-    async function fetchLiveGroqModels() {
-      const key = (document.getElementById('setting-groq-key').value || '').trim();
-      if (!key) {
-        showToast('Inserisci la chiave API Groq per scaricare i modelli attivi', 'warning');
-        return;
-      }
-
-      const btn = document.getElementById('btn-fetch-groq-models');
-      btn.disabled = true;
-      try {
-        const resp = await fetch('https://api.groq.com/openai/v1/models', {
-          headers: { 'Authorization': `Bearer ${key}` }
-        });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data?.error?.message || `HTTP ${resp.status}`);
-
-        // Filtra modelli chat/vision escludendo whisper/tts/guard
-        const chatModels = (data.data || [])
-          .map(m => m.id)
-          .filter(id => !/whisper|tts|guard|embed/i.test(id))
-          .sort();
-
-        appState.aiSettings.groqLiveModels = chatModels;
-        saveState();
-        initAiSettingsUI();
-        showToast(`Trovati ${chatModels.length} modelli attivi su Groq!`, 'sync');
-      } catch (err) {
-        showToast(`Errore recupero modelli Groq: ${err.message}`, 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
     function getStatusMeta(status) {
       switch (status) {
         case 'in_progress':
@@ -1785,7 +1490,6 @@
 
     function renderFocusBanner() {
       const container = document.getElementById('focus-banner-container');
-      // Trova il progetto più urgente tra quelli "in_progress" o "blocked" per evitare l'abbandono
       const activeCandidates = appState.projects
         .filter(p => p.status === 'in_progress' || p.status === 'blocked')
         .sort((a, b) => getPriorityMeta(b.priority).weight - getPriorityMeta(a.priority).weight);
@@ -1858,17 +1562,14 @@
 
       let list = [...appState.projects];
 
-      // Filtra
       if (statusFilter === 'active_priority') {
         list = list.filter(p => p.status !== 'done');
       } else if (statusFilter !== 'all') {
         list = list.filter(p => p.status === statusFilter);
       }
 
-      // Ordina
       list.sort((a, b) => {
         if (sortBy === 'priority') {
-          // Completati sempre in fondo
           if (a.status === 'done' && b.status !== 'done') return 1;
           if (b.status === 'done' && a.status !== 'done') return -1;
           const pDiff = getPriorityMeta(b.priority).weight - getPriorityMeta(a.priority).weight;
@@ -1903,7 +1604,6 @@
         return `
           <article onclick="openProjectDetail('${proj.id}')" class="group cursor-pointer rounded-m3 bg-surface-lightCard dark:bg-surface-darkCard p-5 border border-stone-200/80 dark:border-stone-800 hover:border-wood-400 dark:hover:border-wood-600 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${proj.status === 'done' ? 'opacity-75' : ''}">
             <div class="space-y-3">
-              <!-- Top Badges: Priorità cliccabile + Stato -->
               <div class="flex items-center justify-between gap-2">
                 <button type="button" onclick="cycleProjectPriority(event, '${proj.id}')" title="Clicca per cambiare priorità" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${pMeta.badge} hover:scale-105 transition-transform">
                   <span class="w-2 h-2 rounded-full ${pMeta.dot}"></span>
@@ -1916,7 +1616,6 @@
                 </span>
               </div>
 
-              <!-- Titolo e Descrizione -->
               <div>
                 <h3 class="font-display font-bold text-lg text-stone-900 dark:text-stone-50 group-hover:text-wood-700 dark:group-hover:text-wood-300 transition-colors line-clamp-2">
                   ${escapeHtml(proj.name)}
@@ -1926,7 +1625,6 @@
                 </p>
               </div>
 
-              <!-- Appunto rapido anti-abbandono -->
               ${proj.notes ? `
                 <div class="p-2.5 rounded-2xl bg-surface-lightContainer dark:bg-surface-darkContainer text-[11px] text-stone-700 dark:text-stone-300 line-clamp-2 flex items-start gap-1.5">
                   <span class="material-symbols-rounded text-[15px] text-wood-600 dark:text-wood-400 shrink-0 mt-0.5">sticky_note_2</span>
@@ -1935,7 +1633,6 @@
               ` : ''}
             </div>
 
-            <!-- Footer Progress -->
             <div class="space-y-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-stone-500 dark:text-stone-400 font-medium">
@@ -1971,7 +1668,6 @@
       const pMeta = getPriorityMeta(proj.priority);
       const progress = getProjectProgress(proj);
 
-      // Render Header Card
       document.getElementById('detail-header-card').innerHTML = `
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
@@ -2008,10 +1704,8 @@
         </div>
       `;
 
-      // Render Notes
       document.getElementById('detail-notes-input').value = proj.notes || '';
 
-      // Render BOM Categorie con controllo incrociato attrezzi
       const categories = [
         { key: 'wood', title: 'Materie Prime & Legname', icon: 'forest', empty: 'Nessun legname inserito.' },
         { key: 'hardware', title: 'Minuteria, Colla & Finiture', icon: 'hardware', empty: 'Nessuna minuteria o finitura inserita.' },
@@ -2033,7 +1727,6 @@
             ` : `
               <div class="divide-y divide-stone-100 dark:divide-stone-800 rounded-2xl bg-surface-lightContainer/60 dark:bg-surface-darkContainer/60 border border-stone-200/60 dark:border-stone-800 overflow-hidden">
                 ${items.map(item => {
-                  // Se è un attrezzo, controlla se l'utente ce l'ha nell'inventario
                   let toolMatchBadge = '';
                   if (cat.key === 'tool') {
                     const match = findMatchingUserTool(item.name);
@@ -2072,7 +1765,6 @@
         `;
       }).join('');
 
-      // Render Guida AI Salvata
       const guideCard = document.getElementById('detail-ai-guide-card');
       if (proj.aiGuide) {
         guideCard.innerHTML = `
@@ -2108,7 +1800,6 @@
       const needle = requiredToolName.toLowerCase();
       return appState.tools.find(t => {
         const hay = t.name.toLowerCase();
-        // Match flessibile per parole chiave principali
         const keywords = needle.split(/[\s,()-]+/).filter(w => w.length > 3);
         return hay.includes(needle) || needle.includes(hay) || keywords.some(kw => hay.includes(kw));
       });
@@ -2121,7 +1812,6 @@
       if (item) {
         item.checked = !item.checked;
         proj.updatedAt = Date.now();
-        // Se spunta il primo pezzo ed era "Da iniziare", passa automaticamente a "In corso"
         if (item.checked && proj.status === 'todo') {
           proj.status = 'in_progress';
         }
@@ -2395,13 +2085,343 @@
     }
 
     /* =========================================================
-       8. INTEGRAZIONE GEMINI API (MAESTRO FALEGNAME & VISION)
+       8. INTEGRAZIONE MULTI-PROVIDER AI (GEMINI + GROQ + TEST)
     ========================================================== */
+    function getAllGroqModels() {
+      const baseIds = new Set(GROQ_FREE_MODELS.map(m => m.id));
+      const liveExtras = (appState.aiSettings.groqLiveModels || [])
+        .filter(id => !baseIds.has(id))
+        .map(id => ({
+          id,
+          label: `${id} • Live da account Groq`,
+          vision: /vision|vl|qwen3\.8|llama-4/i.test(id),
+          desc: 'Modello rilevato dinamicamente dal tuo catalogo Groq.'
+        }));
+      return [...GROQ_FREE_MODELS, ...liveExtras];
+    }
+
+    function isGroqModelVisionCapable(modelId) {
+      const found = getAllGroqModels().find(m => m.id === modelId);
+      if (found) return found.vision;
+      return /vision|vl|qwen3\.8|llama-4/i.test(modelId || '');
+    }
+
+    function initAiSettingsUI() {
+      const s = appState.aiSettings;
+      const gemSelect = document.getElementById('setting-gemini-model');
+      const groqSelect = document.getElementById('setting-groq-model');
+      if (!gemSelect || !groqSelect) return;
+
+      gemSelect.innerHTML = GEMINI_FREE_MODELS.map(m =>
+        `<option value="${m.id}" ${s.geminiModel === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
+      ).join('');
+
+      const allGroq = getAllGroqModels();
+      groqSelect.innerHTML = allGroq.map(m =>
+        `<option value="${m.id}" ${s.groqModel === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
+      ).join('');
+
+      document.getElementById('setting-gemini-key').value = s.geminiKey || '';
+      document.getElementById('setting-groq-key').value = s.groqKey || '';
+      document.getElementById('setting-groq-custom-model').value = s.groqCustomModel || '';
+      document.getElementById('setting-auto-fallback').checked = s.autoFallback !== false;
+
+      const gemPill = document.getElementById('gemini-status-pill');
+      if (s.geminiKey) {
+        gemPill.textContent = 'Chiave salvata';
+        gemPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300';
+      } else {
+        gemPill.textContent = 'Non inserita';
+        gemPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-500';
+      }
+
+      const groqPill = document.getElementById('groq-status-pill');
+      if (s.groqKey) {
+        groqPill.textContent = 'Chiave salvata';
+        groqPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300';
+      } else {
+        groqPill.textContent = 'Non inserita';
+        groqPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-500';
+      }
+
+      updateModelDescriptions();
+      syncAiSelectorControls();
+    }
+
+    function updateModelDescriptions() {
+      const gemId = document.getElementById('setting-gemini-model')?.value;
+      const gemObj = GEMINI_FREE_MODELS.find(m => m.id === gemId);
+      const gemDescEl = document.getElementById('gemini-model-desc');
+      if (gemDescEl) gemDescEl.textContent = gemObj ? gemObj.desc : '';
+
+      const groqId = document.getElementById('setting-groq-model')?.value;
+      const groqObj = getAllGroqModels().find(m => m.id === groqId);
+      const groqDescEl = document.getElementById('groq-model-desc');
+      if (groqDescEl) groqDescEl.textContent = groqObj ? groqObj.desc : '';
+    }
+
+    function saveAiSettingsFromUI() {
+      const s = appState.aiSettings;
+      s.geminiKey = (document.getElementById('setting-gemini-key')?.value || '').trim();
+      s.geminiModel = document.getElementById('setting-gemini-model')?.value || 'gemini-3.8-flash';
+      s.groqKey = (document.getElementById('setting-groq-key')?.value || '').trim();
+      s.groqModel = document.getElementById('setting-groq-model')?.value || 'qwen/qwen3.8-27b';
+      s.groqCustomModel = (document.getElementById('setting-groq-custom-model')?.value || '').trim();
+      s.autoFallback = document.getElementById('setting-auto-fallback')?.checked !== false;
+      saveState();
+      syncAiSelectorControls();
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      const icon = btnEl.querySelector('.material-symbols-rounded');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function syncAiSelectorControls() {
+      const provSelect = document.getElementById('ai-provider-select');
+      const modSelect = document.getElementById('ai-model-override');
+      const hintEl = document.getElementById('ai-routing-hint');
+      if (!provSelect || !modSelect || !hintEl) return;
+
+      const s = appState.aiSettings;
+      provSelect.value = s.providerMode || 'auto';
+
+      const activeGroqId = s.groqCustomModel || s.groqModel;
+
+      if (s.providerMode === 'gemini') {
+        modSelect.disabled = false;
+        modSelect.innerHTML = GEMINI_FREE_MODELS.map(m =>
+          `<option value="${m.id}" ${s.geminiModel === m.id ? 'selected' : ''}>${m.id}</option>`
+        ).join('');
+      } else if (s.providerMode === 'groq') {
+        modSelect.disabled = false;
+        const allGroq = getAllGroqModels();
+        let optionsHtml = allGroq.map(m =>
+          `<option value="${m.id}" ${activeGroqId === m.id ? 'selected' : ''}>${m.id}</option>`
+        ).join('');
+        if (s.groqCustomModel && !allGroq.some(m => m.id === s.groqCustomModel)) {
+          optionsHtml = `<option value="${escapeHtml(s.groqCustomModel)}" selected>${escapeHtml(s.groqCustomModel)} (Custom)</option>` + optionsHtml;
+        }
+        modSelect.innerHTML = optionsHtml;
+      } else {
+        modSelect.disabled = true;
+        modSelect.innerHTML = `<option value="auto">Instradamento intelligente</option>`;
+      }
+
+      const hasGem = Boolean(s.geminiKey);
+      const hasGroq = Boolean(s.groqKey);
+
+      if (!hasGem && !hasGroq) {
+        hintEl.innerHTML = `<span class="text-amber-700 dark:text-amber-300 font-semibold">⚠️ Nessuna chiave API inserita:</span> verrà usata la <strong>Modalità Demo locale</strong>. Inserisci Gemini o Groq in <em>Impostazioni</em>.`;
+      } else if (s.providerMode === 'auto') {
+        const parts = [];
+        if (hasGem) parts.push(`Gemini (<code>${escapeHtml(s.geminiModel)}</code>)`);
+        if (hasGroq) parts.push(`Groq (<code>${escapeHtml(activeGroqId)}</code>)`);
+        hintEl.innerHTML = `✅ Pronti: ${parts.join(' + ')}. ${aiUploadedBase64 ? 'Immagine rilevata: priorità a modello Vision.' : 'Foto → Gemini/Qwen Vision • Testo → Groq/Gemini.'}`;
+      } else if (s.providerMode === 'gemini') {
+        hintEl.innerHTML = hasGem
+          ? `✨ Userà <strong>Google Gemini</strong> (<code>${escapeHtml(s.geminiModel)}</code>) con supporto completo a testo e immagini.`
+          : `<span class="text-red-600 dark:text-red-400 font-semibold">✕ Chiave Gemini mancante.</span> Inseriscila nelle impostazioni.`;
+      } else if (s.providerMode === 'groq') {
+        const visionOk = isGroqModelVisionCapable(activeGroqId);
+        hintEl.innerHTML = hasGroq
+          ? `🚀 Userà <strong>Groq</strong> (<code>${escapeHtml(activeGroqId)}</code>). ${!visionOk && aiUploadedBase64 ? '<span class="text-amber-600 dark:text-amber-300 font-semibold">Nota: modello solo testo, l’immagine verrà dirottata su Qwen Vision.</span>' : ''}`
+          : `<span class="text-red-600 dark:text-red-400 font-semibold">✕ Chiave Groq mancante.</span> Inseriscila nelle impostazioni.`;
+      }
+    }
+
+    function onAiProviderSelectChange() {
+      appState.aiSettings.providerMode = document.getElementById('ai-provider-select').value;
+      saveState();
+      syncAiSelectorControls();
+    }
+
+    function onAiModelOverrideChange() {
+      const mode = appState.aiSettings.providerMode;
+      const val = document.getElementById('ai-model-override').value;
+      if (mode === 'gemini') {
+        appState.aiSettings.geminiModel = val;
+      } else if (mode === 'groq') {
+        if (appState.aiSettings.groqCustomModel && val === appState.aiSettings.groqCustomModel) {
+          // mantiene custom
+        } else {
+          appState.aiSettings.groqCustomModel = '';
+          appState.aiSettings.groqModel = val;
+        }
+      }
+      saveState();
+      syncAiSelectorControls();
+    }
+
+    async function testGeminiConnection() {
+      const key = (document.getElementById('setting-gemini-key').value || '').trim();
+      const model = document.getElementById('setting-gemini-model').value || 'gemini-3.8-flash';
+      const resultBox = document.getElementById('test-result-gemini');
+      const pill = document.getElementById('gemini-status-pill');
+      const btn = document.getElementById('btn-test-gemini');
+
+      if (!key) {
+        showToast('Inserisci prima la chiave API di Google Gemini', 'warning');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      resultBox.classList.remove('hidden');
+      resultBox.className = 'text-xs p-3 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300';
+      resultBox.textContent = `Verifica connessione con ${model} in corso...`;
+
+      const startTime = performance.now();
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'Rispondi solo con: OK BOTTEGA' }] }],
+            generationConfig: { maxOutputTokens: 12, temperature: 0 }
+          })
+        });
+
+        const latency = Math.round(performance.now() - startTime);
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          const errMsg = data?.error?.message || `Errore HTTP ${resp.status}`;
+          throw new Error(errMsg);
+        }
+
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'OK';
+        resultBox.className = 'text-xs p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200';
+        resultBox.innerHTML = `<strong>✅ Connessione riuscita!</strong> (${latency} ms)<br/>Modello: <code>${escapeHtml(model)}</code> • Risposta: "${escapeHtml(reply.trim())}"`;
+
+        pill.textContent = `Online (${latency}ms)`;
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        showToast('Gemini API connessa correttamente!', 'check_circle');
+      } catch (err) {
+        resultBox.className = 'text-xs p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200';
+        resultBox.innerHTML = `<strong>✕ Errore Gemini API:</strong> ${escapeHtml(err.message)}`;
+        pill.textContent = 'Errore';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300';
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+      }
+    }
+
+    async function testGroqConnection() {
+      const key = (document.getElementById('setting-groq-key').value || '').trim();
+      const customMod = (document.getElementById('setting-groq-custom-model').value || '').trim();
+      const model = customMod || document.getElementById('setting-groq-model').value || 'qwen/qwen3.8-27b';
+      const resultBox = document.getElementById('test-result-groq');
+      const pill = document.getElementById('groq-status-pill');
+      const btn = document.getElementById('btn-test-groq');
+
+      if (!key) {
+        showToast('Inserisci prima la chiave API di Groq (gsk_...)', 'warning');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      resultBox.classList.remove('hidden');
+      resultBox.className = 'text-xs p-3 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300';
+      resultBox.textContent = `Test LPU Groq con ${model} in corso...`;
+
+      const startTime = performance.now();
+      try {
+        const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: 'Rispondi solo con: OK GROQ' }],
+            max_tokens: 12,
+            temperature: 0
+          })
+        });
+
+        const latency = Math.round(performance.now() - startTime);
+        const remReq = resp.headers.get('x-ratelimit-remaining-requests');
+        const remTok = resp.headers.get('x-ratelimit-remaining-tokens');
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          const errMsg = data?.error?.message || `Errore HTTP ${resp.status}`;
+          throw new Error(errMsg);
+        }
+
+        const reply = data?.choices?.[0]?.message?.content || 'OK';
+        const quotaInfo = (remReq || remTok)
+          ? `<br/>Quota residua: ${remReq ? remReq + ' req' : ''} ${remTok ? '• ' + remTok + ' token' : ''}`
+          : '';
+
+        resultBox.className = 'text-xs p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200';
+        resultBox.innerHTML = `<strong>✅ Connessione Groq riuscita!</strong> (${latency} ms)<br/>Modello: <code>${escapeHtml(model)}</code> • Risposta: "${escapeHtml(reply.trim())}"${quotaInfo}`;
+
+        pill.textContent = `Online (${latency}ms)`;
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        showToast('Groq API connessa correttamente!', 'bolt');
+      } catch (err) {
+        resultBox.className = 'text-xs p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200';
+        resultBox.innerHTML = `<strong>✕ Errore Groq API:</strong> ${escapeHtml(err.message)}`;
+        pill.textContent = 'Errore';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300';
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+      }
+    }
+
+    async function fetchLiveGroqModels() {
+      const key = (document.getElementById('setting-groq-key').value || '').trim();
+      if (!key) {
+        showToast('Inserisci la chiave API Groq per scaricare i modelli attivi', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-fetch-groq-models');
+      btn.disabled = true;
+      try {
+        const resp = await fetch('https://api.groq.com/openai/v1/models', {
+          headers: { 'Authorization': `Bearer ${key}` }
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data?.error?.message || `HTTP ${resp.status}`);
+
+        const chatModels = (data.data || [])
+          .map(m => m.id)
+          .filter(id => !/whisper|tts|guard|embed/i.test(id))
+          .sort();
+
+        appState.aiSettings.groqLiveModels = chatModels;
+        saveState();
+        initAiSettingsUI();
+        showToast(`Trovati ${chatModels.length} modelli attivi su Groq!`, 'sync');
+      } catch (err) {
+        showToast(`Errore recupero modelli Groq: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function populateAiProjectSelect() {
       const availCount = appState.tools.filter(t => t.status === 'available').length;
-      document.getElementById('ai-tools-count-badge').textContent = `${availCount} attrezzi disponibili`;
+      const countEl = document.getElementById('ai-tools-count-badge');
+      if (countEl) countEl.textContent = `${availCount} attrezzi disponibili`;
 
       const select = document.getElementById('ai-target-project');
+      if (!select) return;
       const currentVal = select.value;
       select.innerHTML = `<option value="new">✨ Crea un NUOVO progetto dalla risposta</option>` +
         appState.projects.map(p => `<option value="${p.id}">📌 Aggiorna: ${escapeHtml(p.name)}</option>`).join('');
@@ -2410,10 +2430,104 @@
       }
     }
 
+    let currentWizardStep = 1;
+    let currentWizardGoal = 'new_idea';
+
+    function openAiWizard(initialStep = 1) {
+      populateAiProjectSelect();
+      syncAiSelectorControls();
+      openModal('modal-ai-wizard');
+      goToWizardStep(initialStep);
+    }
+
+    function closeAiWizard() {
+      closeModal('modal-ai-wizard');
+    }
+
+    function selectWizardGoal(goal) {
+      currentWizardGoal = goal;
+      ['new_idea', 'improve_project', 'unblock'].forEach(g => {
+        const el = document.getElementById(`wiz-goal-${g}`);
+        if (!el) return;
+        if (g === goal) {
+          el.className = 'wiz-goal-card p-3.5 rounded-2xl border-2 border-wood-600 bg-wood-50 dark:bg-wood-950/40 text-left space-y-1 transition-all';
+        } else {
+          el.className = 'wiz-goal-card p-3.5 rounded-2xl border border-stone-200 dark:border-stone-700 bg-surface-lightContainer/50 dark:bg-surface-darkContainer/50 text-left space-y-1 transition-all';
+        }
+      });
+
+      const targetSelect = document.getElementById('ai-target-project');
+      if (goal === 'new_idea' && targetSelect) {
+        targetSelect.value = 'new';
+      } else if ((goal === 'improve_project' || goal === 'unblock') && targetSelect && targetSelect.value === 'new' && appState.projects.length > 0) {
+        targetSelect.value = currentProjectId || appState.projects[0].id;
+      }
+    }
+
+    function goToWizardStep(step) {
+      currentWizardStep = step;
+      [1, 2, 3].forEach(s => {
+        const panel = document.getElementById(`wizard-step-${s}`);
+        const ind = document.getElementById(`wiz-ind-${s}`);
+        if (panel) panel.classList.toggle('hidden', s !== step);
+        if (ind) {
+          ind.className = s === step
+            ? 'text-left p-2 rounded-xl bg-white/25 border border-white/40 transition-all'
+            : (s < step
+              ? 'text-left p-2 rounded-xl bg-white/15 border border-white/20 transition-all'
+              : 'text-left p-2 rounded-xl bg-white/5 border border-white/10 opacity-70 transition-all');
+        }
+      });
+
+      const prevBtn = document.getElementById('wiz-prev-btn');
+      const nextBtn = document.getElementById('wiz-next-btn');
+      const genBtn = document.getElementById('ai-generate-btn');
+
+      if (prevBtn) prevBtn.classList.toggle('invisible', step === 1);
+      if (nextBtn) nextBtn.classList.toggle('hidden', step !== 1);
+      if (genBtn) {
+        genBtn.classList.toggle('hidden', step !== 2);
+        genBtn.classList.toggle('flex', step === 2);
+      }
+    }
+
+    function wizardNextStep() {
+      if (currentWizardStep === 1) {
+        const promptInput = document.getElementById('ai-prompt-input');
+        const targetVal = document.getElementById('ai-target-project').value;
+        if (targetVal !== 'new' && !promptInput.value.trim()) {
+          const proj = appState.projects.find(p => p.id === targetVal);
+          if (proj) {
+            promptInput.value = currentWizardGoal === 'unblock'
+              ? `AIUTO SBLOCCO per "${proj.name}". Punto attuale: ${proj.notes || proj.description || 'difficoltà di taglio/incastro'}. Come posso proseguire con i miei attrezzi?`
+              : `Progetto: "${proj.name}". ${proj.description || ''}. Generami la distinta base e la guida passo-passo ottimizzata per i miei attrezzi.`;
+          }
+        }
+        goToWizardStep(2);
+      }
+    }
+
+    function wizardPrevStep() {
+      if (currentWizardStep > 1) {
+        goToWizardStep(currentWizardStep - 1);
+      }
+    }
+
+    function insertPromptPreset() {
+      const promptInput = document.getElementById('ai-prompt-input');
+      const presets = {
+        new_idea: 'Vorrei costruire un portatelefono/organizer da scrivania ad incastro in compensato di betulla da 4mm, con incisione decorativa sul frontale. Dimensioni circa 18x12cm.',
+        improve_project: 'Calcola i tagli esatti, l’ordine di assemblaggio, le grane di carteggiatura e i parametri consigliati per i miei attrezzi.',
+        unblock: 'Il legno tende a scheggiarsi lungo le curve strette del traforo e gli incastri sono leggermente troppo stretti: come risolvo senza rifare il pezzo?'
+      };
+      promptInput.value = presets[currentWizardGoal] || presets.new_idea;
+    }
+
     function openAiForCurrentProject() {
       const proj = appState.projects.find(p => p.id === currentProjectId);
       if (!proj) return;
-      switchTab('ai');
+      openAiWizard(2);
+      selectWizardGoal('improve_project');
       document.getElementById('ai-target-project').value = proj.id;
       document.getElementById('ai-prompt-input').value = `Progetto: ${proj.name}. ${proj.description || ''} ${proj.notes ? 'Situazione attuale: ' + proj.notes : ''}. Generami la distinta base completa, i passaggi di lavorazione con i miei attrezzi e uno schema tecnico quotato.`;
     }
@@ -2421,10 +2535,11 @@
     function triggerUnblockAI() {
       const proj = appState.projects.find(p => p.id === currentProjectId);
       if (!proj) return;
-      switchTab('ai');
+      openAiWizard(2);
+      selectWizardGoal('unblock');
       document.getElementById('ai-target-project').value = proj.id;
       document.getElementById('ai-prompt-input').value = `AIUTO SBLOCCO RAPIDO per "${proj.name}".\nDescrizione: ${proj.description || ''}\nProblema riscontrato / Punto di blocco: ${proj.notes || 'Ho difficoltà nel taglio/assemblaggio e non voglio abbandonare il progetto.'}\nDammi una soluzione pratica passo-passo usando SOLO gli attrezzi disponibili nel mio laboratorio, con trucchi per non spaccare o scheggiare il legno e uno schema visivo chiarificatore.`;
-      showToast('Descrivi eventuale dettaglio extra e premi "Analizza"', 'sos');
+      showToast('Controlla i dettagli e premi "Genera Piano di Lavoro"', 'sos');
     }
 
     function handleAiImageUpload(event) {
@@ -2582,7 +2697,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       let model = modelOverride || s.groqCustomModel || s.groqModel || 'qwen/qwen3.8-27b';
       const hasImage = Boolean(aiUploadedBase64);
 
-      // Se c'è un'immagine e il modello scelto su Groq non supporta Vision, passa a qwen/qwen3.8-27b
       if (hasImage && !isGroqModelVisionCapable(model)) {
         model = 'qwen/qwen3.8-27b';
       }
@@ -2618,7 +2732,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       const rawText = data?.choices?.[0]?.message?.content;
       if (!rawText) throw new Error('Risposta vuota da Groq');
 
-      // Pulisci eventuali markdown fences o tag <think> di modelli reasoning
       const cleanedJson = rawText
         .replace(/<think>[\s\S]*?<\/think>/gi, '')
         .replace(/^```json\s*/i, '')
@@ -2632,7 +2745,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       const titleMatch = (userPrompt || '').slice(0, 48).trim();
       return {
         projectTitle: titleMatch ? `Progetto: ${titleMatch}` : 'Scatola ad Incastro in Betulla 4mm (Demo)',
-        summary: 'Modalità Demo attiva (nessuna chiave API inserita). Configura Google Gemini o Groq in "API & Backup" per ottenere piani su misura e analisi reali delle tue foto.',
+        summary: 'Modalità Demo attiva (nessuna chiave API inserita). Configura Google Gemini o Groq in "Impostazioni" per ottenere piani su misura e analisi reali delle tue foto.',
         antiErrorTips: [
           'Applica nastro carta da carrozziere lungo la linea di taglio prima di usare il seghetto da traforo per evitare scheggiature.',
           'Fai sempre una prova d’incastro a secco prima di stendere la colla vinilica D3.',
@@ -2675,6 +2788,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       const btn = document.getElementById('ai-generate-btn');
       const outputEl = document.getElementById('ai-output-container');
 
+      goToWizardStep(3);
       btn.disabled = true;
       btn.classList.add('opacity-70');
       outputEl.innerHTML = `
@@ -2687,12 +2801,11 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         </div>
       `;
 
-      // Se non è stata configurata nessuna chiave, avvia la Demo guidata
       if (!hasGem && !hasGroq) {
         await new Promise(r => setTimeout(r, 600));
         const demoRes = generateDemoFallbackPlan(userPrompt);
         lastAiGeneratedResult = demoRes;
-        renderAiResult(demoRes, { usedProvider: 'Modalità Demo', usedModel: 'Nessuna API Key', fallbackNote: 'Configura Gemini o Groq in API & Backup per l’AI reale.' });
+        renderAiResult(demoRes, { usedProvider: 'Modalità Demo', usedModel: 'Nessuna API Key', fallbackNote: 'Configura Gemini o Groq in Impostazioni per l’AI reale.' });
         btn.disabled = false;
         btn.classList.remove('opacity-70');
         return;
@@ -2702,7 +2815,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
       const hasImage = Boolean(aiUploadedBase64);
       const mode = s.providerMode || 'auto';
 
-      // Determina ordine dei provider da tentare
       let providerQueue = [];
       if (mode === 'gemini') {
         providerQueue = ['gemini'];
@@ -2711,9 +2823,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         providerQueue = ['groq'];
         if (s.autoFallback && hasGem) providerQueue.push('gemini');
       } else {
-        // Modalità AUTO:
-        // - Con immagine: preferisce Gemini Vision, poi Groq Qwen Vision
-        // - Solo testo: preferisce Groq LPU per rapidità, poi Gemini
         if (hasImage) {
           if (hasGem) providerQueue.push('gemini');
           if (hasGroq) providerQueue.push('groq');
@@ -2759,7 +2868,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
             <h4 class="font-bold text-red-800 dark:text-red-300">Errore chiamata API AI</h4>
             <p class="text-xs text-red-700 dark:text-red-400 max-w-md mx-auto">${escapeHtml(lastError?.message || 'Verifica chiave API e connessione internet.')}</p>
             <button onclick="switchTab('settings')" class="px-4 py-2 rounded-full bg-red-600 text-white text-xs font-bold">
-              Controlla Chiavi in API & Backup
+              Controlla Chiavi in Impostazioni
             </button>
           </div>
         `;
@@ -2785,7 +2894,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
 
       outputEl.innerHTML = `
         <div class="space-y-5">
-          <!-- Header Risultato + Bottone Importa 1-Clic -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200 dark:border-stone-800">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
@@ -2806,12 +2914,10 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
             </div>
           ` : ''}
 
-          <!-- Strategia Maestro -->
           <div class="p-3.5 rounded-2xl bg-wood-50 dark:bg-wood-950/40 border border-wood-200/80 dark:border-wood-900 text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
             <strong>💡 Strategia del Maestro:</strong> ${escapeHtml(res.summary)}
           </div>
 
-          <!-- Schema Tecnico SVG -->
           ${res.svgDiagram ? `
             <div class="space-y-1.5">
               <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Schema Tecnico & Quote</h4>
@@ -2819,7 +2925,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
             </div>
           ` : ''}
 
-          <!-- Trucchi Anti-Errore -->
           ${res.antiErrorTips && res.antiErrorTips.length ? `
             <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 space-y-2">
               <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
@@ -2832,7 +2937,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
             </div>
           ` : ''}
 
-          <!-- Sequenza Operativa -->
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Sequenza Passo-Passo (Calibrata sui tuoi attrezzi)</h4>
             <ol class="space-y-2 text-sm text-stone-700 dark:text-stone-300">
@@ -2845,7 +2949,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
             </ol>
           </div>
 
-          <!-- Anteprima Distinta Base (BOM) -->
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Distinta Base Generata (${(res.bom || []).length} voci)</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2895,6 +2998,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         };
         appState.projects.unshift(newProj);
         saveState();
+        closeAiWizard();
         openProjectDetail(newProj.id);
         showToast('Nuovo progetto creato con distinta e schema!', 'check_circle');
       } else {
@@ -2905,6 +3009,7 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
         if (proj.status === 'blocked') proj.status = 'in_progress';
         proj.updatedAt = Date.now();
         saveState();
+        closeAiWizard();
         openProjectDetail(proj.id);
         showToast('Distinta e guida AI aggiunte al progetto!', 'check_circle');
       }
@@ -2914,7 +3019,6 @@ Rispondi RIGOROSAMENTE con un oggetto JSON valido con questa esatta struttura:
        9. BACKUP JSON (EXPORT / IMPORT) & UTILS
     ========================================================== */
     function exportDataJson() {
-      // Esporta progetti, attrezzi e preferenze modelli senza esporre le chiavi API segrete
       const safeExport = {
         projects: appState.projects,
         tools: appState.tools,
