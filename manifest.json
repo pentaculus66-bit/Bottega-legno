@@ -1,8 +1,9 @@
 {
+  "id": "./",
   "name": "Bottega Legno — WoodCraft Studio",
   "short_name": "Bottega Legno",
   "description": "Gestione prioritaria progetti di falegnameria, inventario attrezzi e Maestro AI Falegname.",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -14,12 +15,6 @@
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
     },
     {
       "src": "./icon-512.png",
@@ -44,7 +39,7 @@
       "files": [
         {
           "name": "media",
-          "accept": ["image/*", "application/pdf", ".pdf", ".dwg", ".dxf"]
+          "accept": ["image/*", "application/pdf"]
         }
       ]
     }
