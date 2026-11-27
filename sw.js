@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bottega-legno-v3';
+const CACHE_NAME = 'bottega-legno-v4';
 const ASSETS = [
   './',
   './index.html',
