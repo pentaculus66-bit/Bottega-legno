@@ -189,35 +189,50 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <nav aria-label="Navigazione principale" class="flex items-center bg-m3-surfaceContainerHigh rounded-full p-1 gap-1">
         <button onclick="switchTab('projects')" id="nav-projects" title="I Miei Progetti" aria-label="I Miei Progetti" class="nav-btn w-9 h-9 rounded-full flex items-center justify-center transition-colors">
-          <span class="material-symbols-rounded text-[20px]">folder_special</span>
+          <span class="material-symbols-rounded text-[20px]">dashboard</span>
         </button>
         <button onclick="switchTab('tools')" id="nav-tools" title="I Miei Attrezzi" aria-label="I Miei Attrezzi" class="nav-btn w-9 h-9 rounded-full flex items-center justify-center transition-colors">
           <span class="material-symbols-rounded text-[20px]">handyman</span>
         </button>
-        <button onclick="switchTab('settings')" id="nav-settings" title="Impostazioni e API" aria-label="Impostazioni e API" class="nav-btn w-9 h-9 rounded-full flex items-center justify-center transition-colors">
-          <span class="material-symbols-rounded text-[20px]">tune</span>
+        <button onclick="switchTab('settings')" id="nav-settings" title="Impostazioni & Backup" aria-label="Impostazioni e Backup" class="nav-btn w-9 h-9 rounded-full flex items-center justify-center transition-colors">
+          <span class="material-symbols-rounded text-[20px]">settings</span>
         </button>
       </nav>
 
       <div class="flex items-center bg-m3-surfaceContainerHigh rounded-full p-1 gap-1">
-        <button id="btn-install-pwa" onclick="triggerPwaInstall()" title="Installa App sul dispositivo" aria-label="Installa App" class="hidden m3-ripple w-9 h-9 rounded-full bg-m3-primary text-m3-onPrimary flex items-center justify-center">
+        <button onclick="triggerPwaInstall()" id="btn-install-pwa" title="Installa App" aria-label="Installa App" class="hidden m3-ripple w-9 h-9 rounded-full bg-m3-primary text-m3-onPrimary flex items-center justify-center">
           <span class="material-symbols-rounded text-[20px]">install_mobile</span>
         </button>
 
-        <!-- TENDINA PALETTE COLORI -->
+        <!-- TENDINA PALETTE COLORI & MODALITÀ TEMA -->
         <div class="relative" id="palette-dropdown-wrapper">
-          <button onclick="togglePaletteDropdown(event)" id="btn-palette-toggle" title="Colore Tema" aria-label="Colore Tema" aria-expanded="false" class="m3-ripple w-9 h-9 rounded-full text-m3-onSurfaceVariant hover:bg-m3-surfaceContainerHighest flex items-center justify-center">
+          <button onclick="togglePaletteDropdown(event)" id="btn-palette-toggle" title="Aspetto & Colore Tema" aria-label="Aspetto e Colore Tema" aria-expanded="false" class="m3-ripple w-9 h-9 rounded-full text-m3-onSurfaceVariant hover:bg-m3-surfaceContainerHighest flex items-center justify-center">
             <span class="material-symbols-rounded text-[20px]">palette</span>
           </button>
-          <div id="palette-dropdown-menu" class="hidden absolute right-0 top-full mt-2 w-52 bg-m3-surfaceContainerLowest border border-m3-outlineVariant rounded-2xl p-2 z-50">
-            <p class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-m3-onSurfaceVariant">Colore Tema</p>
-            <div id="palette-dropdown-list" class="space-y-1 mt-1"></div>
+          <div id="palette-dropdown-menu" class="hidden absolute right-0 top-full mt-2 w-60 bg-m3-surfaceContainerLowest border border-m3-outlineVariant rounded-2xl p-2.5 z-50 space-y-2.5">
+            <div>
+              <p class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-m3-onSurfaceVariant">Modalità</p>
+              <div class="grid grid-cols-3 gap-1 mt-1 bg-m3-surfaceContainerLow p-1 rounded-xl">
+                <button type="button" onclick="setThemeMode('auto')" data-theme-mode="auto" class="theme-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-0.5 transition-colors">
+                  <span class="material-symbols-rounded text-[16px]">schedule</span>
+                  <span>Auto</span>
+                </button>
+                <button type="button" onclick="setThemeMode('light')" data-theme-mode="light" class="theme-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-0.5 transition-colors">
+                  <span class="material-symbols-rounded text-[16px]">light_mode</span>
+                  <span>Chiaro</span>
+                </button>
+                <button type="button" onclick="setThemeMode('dark')" data-theme-mode="dark" class="theme-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold flex flex-col items-center gap-0.5 transition-colors">
+                  <span class="material-symbols-rounded text-[16px]">dark_mode</span>
+                  <span>Scuro</span>
+                </button>
+              </div>
+            </div>
+            <div class="border-t border-m3-outlineVariant/50 pt-2">
+              <p class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-m3-onSurfaceVariant">Colore Tema</p>
+              <div id="palette-dropdown-list" class="space-y-1 mt-1"></div>
+            </div>
           </div>
         </div>
-
-        <button onclick="toggleDarkMode()" title="Tema Chiaro / Scuro" aria-label="Tema Chiaro o Scuro" class="m3-ripple w-9 h-9 rounded-full text-m3-onSurfaceVariant hover:bg-m3-surfaceContainerHighest flex items-center justify-center">
-          <span class="material-symbols-rounded text-[20px]" id="dark-mode-icon">dark_mode</span>
-        </button>
       </div>
     </div>
   </header>
@@ -306,25 +321,8 @@
       <div class="rounded-3xl bg-m3-surfaceContainer p-5 border border-m3-outlineVariant/60">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-m3-onSurfaceVariant mb-1.5">2. Carica schizzo, foto, PDF o DWG (opzionale)</label>
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="m3-ripple cursor-pointer rounded-2xl bg-m3-secondaryContainer text-m3-onSecondaryContainer px-4 py-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-m3-outlineVariant/50">
-                <span class="material-symbols-rounded text-lg">add_photo_alternate</span>
-                <span>Scegli foto, schizzo, PDF o DWG</span>
-                <input type="file" id="ai-image-input" accept="image/*,application/pdf,.pdf,.dwg,.dxf,application/acad,application/x-dwg,image/vnd.dwg" onchange="handleAiImageUpload(event)" class="hidden" />
-              </label>
-
-              <div id="ai-image-preview-wrap" class="hidden flex items-center gap-2 bg-m3-surfaceContainerLow p-2 rounded-2xl border border-m3-outlineVariant">
-                <img id="ai-image-preview" src="" alt="Anteprima" class="w-12 h-12 object-cover rounded-xl hidden" />
-                <div id="ai-pdf-badge" class="hidden w-12 h-12 rounded-xl bg-m3-errorContainer text-m3-onErrorContainer flex flex-col items-center justify-center shrink-0">
-                  <span class="material-symbols-rounded text-lg">picture_as_pdf</span>
-                  <span class="text-[9px] font-bold" id="ai-file-badge-label">PDF</span>
-                </div>
-                <span id="ai-attachment-name" class="text-xs font-medium max-w-[140px] truncate hidden"></span>
-                <button type="button" onclick="clearAiImage()" class="text-xs font-semibold text-m3-error px-2 py-1 rounded-lg hover:bg-m3-errorContainer/40">Rimuovi</button>
-              </div>
-            </div>
-            <p class="text-[11px] text-m3-onSurfaceVariant mt-1.5">Puoi anche condividere un'immagine, un PDF o un DWG direttamente dalla Galleria o dal File Manager Android selezionando <strong>Bottega Legno</strong>.</p>
+            <h2 class="font-display font-bold text-xl">I Miei Attrezzi & Macchinari</h2>
+            <p class="text-sm text-m3-onSurfaceVariant mt-0.5">Elenco reale del tuo laboratorio: il Maestro AI lo consulta per proporti solo tagli, giunzioni e passaggi fattibili.</p>
           </div>
           <button onclick="openAddToolModal()" class="m3-ripple rounded-full bg-m3-primary text-m3-onPrimary px-5 py-2.5 text-sm font-semibold flex items-center gap-2 self-start shrink-0">
             <span class="material-symbols-rounded text-lg">add</span>
@@ -355,8 +353,8 @@
             <span class="material-symbols-rounded text-2xl">key</span>
           </div>
           <div>
-            <h2 class="font-display font-bold text-xl">Chiavi API Assistente</h2>
-            <p class="text-sm text-m3-onSurfaceVariant mt-0.5">Configura una o entrambe le chiavi gratuite. L'app sceglierà automaticamente il motore migliore in base all'attività (foto/schizzi o testo) ed eseguirà il passaggio automatico in caso di limite raggiunto.</p>
+            <h2 class="font-display font-bold text-xl">Chiavi API Assistente AI</h2>
+            <p class="text-sm text-m3-onSurfaceVariant mt-0.5">Configura le tue chiavi gratuite Google Gemini e Groq. L'app sceglierà in automatico il motore migliore in base a testo, immagini, PDF o disegni CAD.</p>
           </div>
         </div>
 
@@ -416,34 +414,6 @@
           <span class="material-symbols-rounded text-lg">save</span>
           <span>Salva Configurazione</span>
         </button>
-      </div>
-
-      <!-- Backup & Sincronizzazione -->
-      <div class="rounded-3xl bg-m3-surfaceContainer p-5 border border-m3-outlineVariant/60 space-y-4">
-        <div class="flex items-start gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-m3-secondaryContainer text-m3-onSecondaryContainer flex items-center justify-center shrink-0">
-            <span class="material-symbols-rounded text-2xl">brightness_medium</span>
-          </div>
-          <div>
-            <h2 class="font-display font-bold text-xl">Aspetto & Tema Automatico</h2>
-            <p class="text-sm text-m3-onSurfaceVariant mt-0.5">Scegli se mantenere sempre il tema chiaro, scuro oppure passare automaticamente in base all'ora del giorno (19:00 – 07:00).</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="setThemeMode('auto')" data-theme-mode="auto" class="theme-mode-btn m3-ripple rounded-2xl p-3 border text-xs sm:text-sm font-semibold flex flex-col items-center gap-1.5 transition-colors">
-            <span class="material-symbols-rounded text-xl">schedule</span>
-            <span>Automatico</span>
-          </button>
-          <button type="button" onclick="setThemeMode('light')" data-theme-mode="light" class="theme-mode-btn m3-ripple rounded-2xl p-3 border text-xs sm:text-sm font-semibold flex flex-col items-center gap-1.5 transition-colors">
-            <span class="material-symbols-rounded text-xl">light_mode</span>
-            <span>Chiaro</span>
-          </button>
-          <button type="button" onclick="setThemeMode('dark')" data-theme-mode="dark" class="theme-mode-btn m3-ripple rounded-2xl p-3 border text-xs sm:text-sm font-semibold flex flex-col items-center gap-1.5 transition-colors">
-            <span class="material-symbols-rounded text-xl">dark_mode</span>
-            <span>Scuro</span>
-          </button>
-        </div>
       </div>
 
       <!-- Backup & Sincronizzazione -->
@@ -543,25 +513,25 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-m3-onSurfaceVariant mb-1.5">2. Carica schizzo, foto o PDF (opzionale)</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-m3-onSurfaceVariant mb-1.5">2. Carica schizzo, foto, PDF o DWG (opzionale)</label>
             <div class="flex flex-wrap items-center gap-3">
               <label class="m3-ripple cursor-pointer rounded-2xl bg-m3-secondaryContainer text-m3-onSecondaryContainer px-4 py-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-m3-outlineVariant/50">
                 <span class="material-symbols-rounded text-lg">add_photo_alternate</span>
-                <span>Scegli foto, schizzo o PDF</span>
-                <input type="file" id="ai-image-input" accept="image/*,application/pdf" onchange="handleAiImageUpload(event)" class="hidden" />
+                <span>Scegli foto, schizzo, PDF o DWG</span>
+                <input type="file" id="ai-image-input" accept="image/*,application/pdf,.pdf,.dwg,.dxf,application/acad,application/x-dwg,image/vnd.dwg" onchange="handleAiImageUpload(event)" class="hidden" />
               </label>
 
               <div id="ai-image-preview-wrap" class="hidden flex items-center gap-2 bg-m3-surfaceContainerLow p-2 rounded-2xl border border-m3-outlineVariant">
                 <img id="ai-image-preview" src="" alt="Anteprima" class="w-12 h-12 object-cover rounded-xl hidden" />
                 <div id="ai-pdf-badge" class="hidden w-12 h-12 rounded-xl bg-m3-errorContainer text-m3-onErrorContainer flex flex-col items-center justify-center shrink-0">
                   <span class="material-symbols-rounded text-lg">picture_as_pdf</span>
-                  <span class="text-[9px] font-bold">PDF</span>
+                  <span class="text-[9px] font-bold" id="ai-file-badge-label">PDF</span>
                 </div>
                 <span id="ai-attachment-name" class="text-xs font-medium max-w-[140px] truncate hidden"></span>
                 <button type="button" onclick="clearAiImage()" class="text-xs font-semibold text-m3-error px-2 py-1 rounded-lg hover:bg-m3-errorContainer/40">Rimuovi</button>
               </div>
             </div>
-            <p class="text-[11px] text-m3-onSurfaceVariant mt-1.5">Puoi anche condividere un'immagine o un PDF direttamente dalla Galleria o dal File Manager Android selezionando <strong>Bottega Legno</strong>.</p>
+            <p class="text-[11px] text-m3-onSurfaceVariant mt-1.5">Puoi anche condividere un'immagine, un PDF, un DWG o DXF direttamente dalla Galleria o dal File Manager Android selezionando <strong>Bottega Legno</strong>.</p>
           </div>
         </div>
 
@@ -938,12 +908,7 @@
       const root = document.documentElement;
 
       root.classList.toggle('dark', effectiveDark);
-      const modeIcon = document.getElementById('dark-mode-icon');
-      if (modeIcon) {
-        modeIcon.textContent = appState.themeMode === 'auto'
-          ? 'brightness_auto'
-          : (effectiveDark ? 'light_mode' : 'dark_mode');
-      }
+      updateThemeModeButtons();
 
       root.style.setProperty('--m3-primary', tokens.primary);
       root.style.setProperty('--m3-on-primary', tokens.onPrimary);
@@ -1210,12 +1175,10 @@
       const activeMode = appState.themeMode || 'auto';
       document.querySelectorAll('.theme-mode-btn').forEach(btn => {
         const isSelected = btn.dataset.themeMode === activeMode;
-        btn.classList.toggle('bg-m3-primaryContainer', isSelected);
-        btn.classList.toggle('text-m3-onPrimaryContainer', isSelected);
-        btn.classList.toggle('border-m3-primary', isSelected);
-        btn.classList.toggle('bg-m3-surfaceContainerLow', !isSelected);
+        btn.classList.toggle('bg-m3-primary', isSelected);
+        btn.classList.toggle('text-m3-onPrimary', isSelected);
         btn.classList.toggle('text-m3-onSurfaceVariant', !isSelected);
-        btn.classList.toggle('border-m3-outlineVariant/60', !isSelected);
+        btn.classList.toggle('hover:bg-m3-surfaceContainerHigh', !isSelected);
       });
     }
 
@@ -1224,8 +1187,7 @@
       appState.darkMode = isEffectiveDarkMode();
       saveState();
       applyColorTheme();
-      updateThemeModeButtons();
-      const labels = { auto: 'Tema Automatico (ora del giorno)', light: 'Tema Chiaro', dark: 'Tema Scuro' };
+      const labels = { auto: 'Tema Automatico (19:00 – 07:00)', light: 'Tema Chiaro', dark: 'Tema Scuro' };
       showToast(labels[mode] || 'Tema aggiornato');
     }
 
