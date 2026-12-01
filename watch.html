@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#120E0C" />
+  <title>Bottega Watch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #120E0C;
+      --card: #221B17;
+      --card-done: #191411;
+      --primary: #F0BC99;
+      --on-primary: #3F210A;
+      --tertiary: #B4CFA5;
+      --text: #F4EAE4;
+      --muted: #B8A69B;
+      --border: #3D312B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      /* Margini sicuri per display circolare Pixel Watch */
+      padding: 16% 10% 24% 10%;
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      line-height: 1.2;
+      margin: 0 0 8px 0;
+      word-break: break-word;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    select.proj-select {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-btn {
+      width: 100%;
+      min-height: 54px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .item-btn:active {
+      transform: scale(0.97);
+    }
+
+    .item-btn.done {
+      background: var(--card-done);
+      opacity: 0.55;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--on-primary);
+    }
+
+    .item-btn.done .check-circle {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: #102409;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .item-btn.done .item-name {
+      text-decoration: line-through;
+    }
+
+    .item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .status-bar {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .setup-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .setup-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .material-symbols-rounded {
+      font-size: 16px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <script>
+    const WATCH_CFG_KEY = 'bottega_watch_cfg_v1';
+    const WATCH_CACHE_KEY = 'bottega_watch_projects_v1';
+    const JSONBIN_BASE = 'https://api.jsonbin.io/v3/b';
+
+    let state = {
+      binId: '',
+      apiKey: '',
+      projects: [],
+      selectedProjectId: '',
+      filterMode: 'brico', // 'brico' (legname+minuteria) | 'all'
+      syncStatus: 'Pronto'
+    };
+
+    function init() {
+      // 1. Legge eventuale configurazione passata via URL (?bin=...&key=...&pid=...)
+      const params = new URLSearchParams(window.location.search);
+      const urlBin = params.get('bin');
+      const urlKey = params.get('key');
+      const urlPid = params.get('pid');
+
+      const savedCfg = JSON.parse(localStorage.getItem(WATCH_CFG_KEY) || '{}');
+      state.binId = urlBin || savedCfg.binId || '';
+      state.apiKey = urlKey || savedCfg.apiKey || '';
+      state.selectedProjectId = urlPid || savedCfg.selectedProjectId || '';
+
+      if (urlBin || urlKey) {
+        saveCfg();
+        // Pulisce i parametri sensibili dalla barra indirizzo
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      const cachedProjects = JSON.parse(localStorage.getItem(WATCH_CACHE_KEY) || '[]');
+      if (Array.isArray(cachedProjects)) state.projects = cachedProjects;
+
+      render();
+      if (state.binId && state.apiKey) {
+        syncFromCloud();
+      }
+    }
+
+    function saveCfg() {
+      localStorage.setItem(WATCH_CFG_KEY, JSON.stringify({
+        binId: state.binId,
+        apiKey: state.apiKey,
+        selectedProjectId: state.selectedProjectId
+      }));
+    }
+
+    async function syncFromCloud() {
+      if (!state.binId || !state.apiKey) return;
+      state.syncStatus = 'Aggiorno...';
+      renderStatusOnly();
+
+      try {
+        const res = await fetch(`${JSONBIN_BASE}/${encodeURIComponent(state.binId)}/latest`, {
+          headers: { 'X-Master-Key': state.apiKey }
+        });
+        if (!res.ok) throw new Error(`Errore ${res.status}`);
+        const data = await res.json();
+        const remoteProjects = data.record?.projects;
+
+        if (Array.isArray(remoteProjects)) {
+          state.projects = remoteProjects;
+          localStorage.setItem(WATCH_CACHE_KEY, JSON.stringify(state.projects));
+
+          if (!state.selectedProjectId || !state.projects.some(p => p.id === state.selectedProjectId)) {
+            const active = state.projects.find(p => p.status !== 'done') || state.projects[0];
+            state.selectedProjectId = active ? active.id : '';
+            saveCfg();
+          }
+          state.syncStatus = `Aggiornato ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
+        }
+      } catch (err) {
+        state.syncStatus = 'Offline (uso cache)';
+      }
+      render();
+    }
+
+    async function pushToCloud() {
+      if (!state.binId || !state.apiKey) return;
+      state.syncStatus = 'Salvo...';
+      renderStatusOnly();
+
+      try {
+        const res = await fetch(`${JSONBIN_BASE}/${encodeURIComponent(state.binId)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': state.apiKey
+          },
+          body: JSON.stringify({
+            projects: state.projects,
+            syncedAt: Date.now()
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.syncStatus = `Salvato ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
+      } catch (err) {
+        state.syncStatus = 'Errore salvataggio';
+      }
+      renderStatusOnly();
+    }
+
+    function toggleItem(itemId) {
+      const proj = state.projects.find(p => p.id === state.selectedProjectId);
+      if (!proj || !Array.isArray(proj.bom)) return;
+
+      const item = proj.bom.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.checked = !item.checked;
+      if (item.checked && proj.status === 'todo') proj.status = 'in_progress';
+      proj.updatedAt = Date.now();
+
+      localStorage.setItem(WATCH_CACHE_KEY, JSON.stringify(state.projects));
+      render();
+      pushToCloud();
+    }
+
+    function changeProject(pid) {
+      state.selectedProjectId = pid;
+      saveCfg();
+      render();
+    }
+
+    function setFilter(mode) {
+      state.filterMode = mode;
+      render();
+    }
+
+    function saveManualSetup() {
+      const b = document.getElementById('cfg-bin').value.trim();
+      const k = document.getElementById('cfg-key').value.trim();
+      if (!b || !k) return;
+      state.binId = b;
+      state.apiKey = k;
+      saveCfg();
+      syncFromCloud();
+    }
+
+    function renderStatusOnly() {
+      const el = document.getElementById('sync-status-text');
+      if (el) el.textContent = state.syncStatus;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+
+      if (!state.binId || !state.apiKey) {
+        root.innerHTML = `
+          <div class="setup-box">
+            <strong>Collega Bottega Legno</strong>
+            <p>Apri il link Watch dall'app sullo smartphone oppure incolla i dati JSONBin:</p>
+            <input id="cfg-bin" placeholder="Bin ID" />
+            <input id="cfg-key" type="password" placeholder="X-Master-Key" />
+            <button class="pill-btn active" style="margin-top:10px;width:100%;justify-content:center;" onclick="saveManualSetup()">Connetti</button>
+          </div>
+        `;
+        return;
+      }
+
+      const activeProjects = state.projects.filter(p => p.status !== 'done');
+      const listToShow = activeProjects.length ? activeProjects : state.projects;
+      const proj = listToShow.find(p => p.id === state.selectedProjectId) || listToShow[0];
+
+      if (!proj) {
+        root.innerHTML = `
+          <div class="header">
+            <div class="badge">Bottega Watch</div>
+            <h1>Nessun progetto</h1>
+            <button class="pill-btn" onclick="syncFromCloud()">
+              <span class="material-symbols-rounded">sync</span> Aggiorna
+            </button>
+            <div class="status-bar" id="sync-status-text">${escapeHtml(state.syncStatus)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      state.selectedProjectId = proj.id;
+
+      const rawBom = Array.isArray(proj.bom) ? proj.bom : [];
+      const filteredBom = state.filterMode === 'brico'
+        ? rawBom.filter(i => i.category === 'wood' || i.category === 'hardware')
+        : rawBom;
+
+      // Ordina mettendo prima gli elementi ancora da prendere/spuntare
+      const sortedBom = [...filteredBom].sort((a, b) => Number(a.checked) - Number(b.checked));
+      const doneCount = filteredBom.filter(i => i.checked).length;
+
+      root.innerHTML = `
+        <div class="header">
+          <div class="badge">
+            <span class="material-symbols-rounded">checklist</span>
+            <span>${doneCount}/${filteredBom.length}</span>
+          </div>
+          <h1>${escapeHtml(proj.title)}</h1>
+        </div>
+
+        ${listToShow.length > 1 ? `
+          <select class="proj-select" onchange="changeProject(this.value)">
+            ${listToShow.map(p => `<option value="${p.id}" ${p.id === proj.id ? 'selected' : ''}>${escapeHtml(p.title)}</option>`).join('')}
+          </select>
+        ` : ''}
+
+        <div class="controls">
+          <button class="pill-btn ${state.filterMode === 'brico' ? 'active' : ''}" onclick="setFilter('brico')">Brico</button>
+          <button class="pill-btn ${state.filterMode === 'all' ? 'active' : ''}" onclick="setFilter('all')">Tutto</button>
+          <button class="pill-btn" onclick="syncFromCloud()" title="Sincronizza">
+            <span class="material-symbols-rounded">sync</span>
+          </button>
+        </div>
+
+        <div class="list">
+          ${sortedBom.length ? sortedBom.map(item => `
+            <button class="item-btn ${item.checked ? 'done' : ''}" onclick="toggleItem('${item.id}')">
+              <span class="check-circle">
+                ${item.checked ? '<span class="material-symbols-rounded">check</span>' : ''}
+              </span>
+              <span class="item-info">
+                <span class="item-name">${escapeHtml(item.name)}</span>
+                <span class="item-meta">
+                  ${item.category === 'wood' ? 'Legname' : item.category === 'hardware' ? 'Minuteria' : 'Attrezzo'}
+                  ${item.qty ? ' · ' + escapeHtml(item.qty) : ''}
+                </span>
+              </span>
+            </button>
+          `).join('') : `<div class="setup-box">Nessun elemento in questa vista.</div>`}
+        </div>
+
+        <div class="status-bar" id="sync-status-text">${escapeHtml(state.syncStatus)}</div>
+      `;
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -297,6 +297,10 @@
         </button>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button onclick="shareWatchCompanionLink(currentProjectId)" class="m3-ripple rounded-full bg-m3-surfaceContainerHigh hover:bg-m3-surfaceContainerHighest text-m3-onSurface px-3.5 py-2 text-sm font-semibold flex items-center gap-1.5 border border-m3-outlineVariant/50" title="Apri o invia questo progetto al Pixel Watch">
+            <span class="material-symbols-rounded text-lg">watch</span>
+            <span>Watch</span>
+          </button>
           <button onclick="exportProjectShoppingToKeep()" class="m3-ripple rounded-full bg-m3-secondaryContainer text-m3-onSecondaryContainer px-4 py-2 text-sm font-semibold flex items-center gap-1.5 border border-m3-outlineVariant/50" title="Copia la lista materiali da acquistare e apri Google Keep">
             <span class="material-symbols-rounded text-lg">checklist</span>
             <span>Esporta su Keep</span>
@@ -414,6 +418,59 @@
           <span class="material-symbols-rounded text-lg">save</span>
           <span>Salva Configurazione</span>
         </button>
+      </div>
+
+      <!-- Sync Cloud Bidirezionale & Pixel Watch (JSONBin.io) -->
+      <div class="rounded-3xl bg-m3-surfaceContainer p-5 border border-m3-outlineVariant/60 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-m3-tertiaryContainer text-m3-onTertiaryContainer flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded text-2xl">watch</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl">Sync Cloud & Pixel Watch (JSONBin.io)</h2>
+            <p class="text-sm text-m3-onSurfaceVariant mt-0.5">Sincronizza in tempo reale la lista materiali con <code class="font-mono text-xs">watch.html</code> sul polso per spuntare i pezzi al Brico a mani libere.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-m3-surfaceContainerLow p-4 border border-m3-outlineVariant/60 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-m3-onSurfaceVariant">Credenziali Ponte JSONBin</span>
+            <a href="https://jsonbin.io/app/bins" target="_blank" rel="noopener" class="text-xs font-semibold text-m3-primary underline">Crea Bin gratuito</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-m3-onSurfaceVariant mb-1">Bin ID</label>
+              <input type="text" id="input-jsonbin-id" placeholder="Es: 6750a1b2e41b4d34e4..." class="w-full rounded-2xl bg-m3-surfaceContainerLowest border border-m3-outlineVariant px-3.5 py-2.5 text-sm outline-none focus:border-m3-primary font-mono" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-m3-onSurfaceVariant mb-1">X-Master-Key</label>
+              <div class="flex gap-1.5">
+                <input type="password" id="input-jsonbin-key" placeholder="$2a$10$..." class="flex-1 min-w-0 rounded-2xl bg-m3-surfaceContainerLowest border border-m3-outlineVariant px-3.5 py-2.5 text-sm outline-none focus:border-m3-primary font-mono" />
+                <button type="button" onclick="toggleKeyVisibility('input-jsonbin-key')" class="m3-ripple rounded-2xl bg-m3-surfaceContainerHigh px-3 text-m3-onSurfaceVariant" title="Mostra/Nascondi">
+                  <span class="material-symbols-rounded text-lg">visibility</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="saveCloudSyncSettings()" class="m3-ripple rounded-full bg-m3-primary text-m3-onPrimary px-4 py-2 text-xs font-semibold flex items-center gap-1.5">
+              <span class="material-symbols-rounded text-base">cloud_sync</span>
+              <span>Salva & Sincronizza</span>
+            </button>
+            <button type="button" onclick="pullCloudSync(false)" class="m3-ripple rounded-full bg-m3-secondaryContainer text-m3-onSecondaryContainer px-4 py-2 text-xs font-semibold flex items-center gap-1.5">
+              <span class="material-symbols-rounded text-base">sync</span>
+              <span>Scarica da Watch</span>
+            </button>
+            <button type="button" onclick="shareWatchCompanionLink()" class="m3-ripple rounded-full bg-m3-tertiaryContainer text-m3-onTertiaryContainer px-4 py-2 text-xs font-semibold flex items-center gap-1.5">
+              <span class="material-symbols-rounded text-base">share</span>
+              <span>Link Autoconfigurante Watch</span>
+            </button>
+            <div id="jsonbin-sync-status" class="text-xs font-medium text-m3-onSurfaceVariant"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Backup & Sincronizzazione -->
@@ -1077,6 +1134,8 @@
       colorTheme: 'noce',
       geminiKey: '',
       groqKey: '',
+      jsonbinId: '',
+      jsonbinKey: '',
       geminiModel: 'gemini-3.8-flash',
       groqModel: 'llama-3.3-70b-versatile',
       tools: [],
@@ -1084,11 +1143,173 @@
     };
 
     function isEffectiveDarkMode() {
-      const mode = appState.themeMode || (appState.darkMode ? 'dark' : 'auto');
+      const mode = appState.themeMode || 'auto';
       if (mode === 'dark') return true;
       if (mode === 'light') return false;
       const hour = new Date().getHours();
       return hour >= 19 || hour < 7;
+    }
+
+    function saveState(skipCloudPush = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (!skipCloudPush) {
+          scheduleCloudPush();
+        }
+      } catch (e) {
+        showToast('Memoria locale piena, esporta un backup', 'warning');
+      }
+    }
+
+    // ==========================================
+    // SYNC CLOUD BIDIREZIONALE (JSONBIN.IO)
+    // ==========================================
+    const JSONBIN_BASE = 'https://api.jsonbin.io/v3/b';
+    let _cloudPushTimer = null;
+
+    function getSyncConfig() {
+      return {
+        binId: (appState.jsonbinId || '').trim(),
+        apiKey: (appState.jsonbinKey || '').trim()
+      };
+    }
+
+    function scheduleCloudPush() {
+      const { binId, apiKey } = getSyncConfig();
+      if (!binId || !apiKey) return;
+      clearTimeout(_cloudPushTimer);
+      _cloudPushTimer = setTimeout(() => {
+        pushCloudSync();
+      }, 650);
+    }
+
+    // Scarica lo stato aggiornato dal cloud (es. spunte fatte dal Pixel Watch)
+    async function pullCloudSync(silent = false) {
+      const { binId, apiKey } = getSyncConfig();
+      if (!binId || !apiKey) {
+        if (!silent) showToast('Configura prima Bin ID e Master Key', 'warning');
+        return false;
+      }
+
+      const statusEl = document.getElementById('jsonbin-sync-status');
+      if (statusEl && !silent) statusEl.textContent = 'Sincronizzazione in corso...';
+
+      try {
+        const res = await fetch(`${JSONBIN_BASE}/${encodeURIComponent(binId)}/latest`, {
+          headers: { 'X-Master-Key': apiKey }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const remote = data.record;
+
+        if (remote && Array.isArray(remote.projects)) {
+          // Unisce i progetti dando precedenza a quello modificato più di recente (updatedAt)
+          const merged = [...appState.projects];
+          remote.projects.forEach(rProj => {
+            const idx = merged.findIndex(lProj => lProj.id === rProj.id);
+            if (idx === -1) {
+              merged.push(rProj);
+            } else if ((rProj.updatedAt || 0) > (merged[idx].updatedAt || 0)) {
+              merged[idx] = rProj;
+            }
+          });
+          appState.projects = merged;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+
+          if (currentProjectId) renderProjectDetail();
+          else {
+            renderFocusBanner();
+            renderProjects();
+          }
+          if (statusEl) statusEl.innerHTML = `<span class="text-m3-tertiary font-bold">Sincronizzato (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})</span>`;
+          if (!silent) showToast('Sincronizzato con Pixel Watch!');
+          return true;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.innerHTML = `<span class="text-m3-error font-bold">Errore: ${escapeHtml(err.message)}</span>`;
+        if (!silent) showToast('Errore sync cloud', 'error');
+      }
+      return false;
+    }
+
+    // Invia i progetti aggiornati al cloud
+    async function pushCloudSync() {
+      const { binId, apiKey } = getSyncConfig();
+      if (!binId || !apiKey) return;
+
+      try {
+        await fetch(`${JSONBIN_BASE}/${encodeURIComponent(binId)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': apiKey
+          },
+          body: JSON.stringify({
+            projects: appState.projects,
+            syncedAt: Date.now()
+          })
+        });
+      } catch (err) {
+        console.warn('Push sync fallito:', err);
+      }
+    }
+
+    // Genera il link autoconfigurante per aprire watch.html sul Pixel Watch
+    function getWatchCompanionUrl(projectId = '') {
+      const { binId, apiKey } = getSyncConfig();
+      const base = new URL('./watch.html', window.location.href);
+      if (binId && apiKey) {
+        base.searchParams.set('bin', binId);
+        base.searchParams.set('key', apiKey);
+      }
+      if (projectId) base.searchParams.set('pid', projectId);
+      return base.toString();
+    }
+
+    async function saveCloudSyncSettings() {
+      appState.jsonbinId = document.getElementById('input-jsonbin-id').value.trim();
+      appState.jsonbinKey = document.getElementById('input-jsonbin-key').value.trim();
+      saveState(true);
+      if (!appState.jsonbinId || !appState.jsonbinKey) {
+        showToast('Credenziali JSONBin rimosse');
+        return;
+      }
+      await pullCloudSync(true);
+      await pushCloudSync();
+      showToast('Sync Cloud attivo e allineato!');
+    }
+
+    async function shareWatchCompanionLink(projectId = '') {
+      const { binId, apiKey } = getSyncConfig();
+      if (!binId || !apiKey) {
+        showToast('Inserisci prima Bin ID e Master Key nelle Impostazioni', 'warning');
+        switchTab('settings');
+        return;
+      }
+
+      await pushCloudSync();
+      const watchUrl = getWatchCompanionUrl(projectId);
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(watchUrl);
+        }
+      } catch (_) {}
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Bottega Legno — Pixel Watch',
+            text: 'Apri la lista materiali sul Pixel Watch:',
+            url: watchUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      showToast('Link Watch copiato negli appunti!');
     }
 
     let currentProjectId = null;
@@ -1117,7 +1338,7 @@
         } else {
           appState.tools = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
           appState.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-          saveState();
+          saveState(true);
         }
       } catch (e) {
         appState.tools = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
@@ -1125,14 +1346,6 @@
       }
 
       applyColorTheme();
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Memoria locale piena, esporta un backup', 'warning');
-      }
     }
 
     // ==========================================
@@ -1167,6 +1380,8 @@
         document.getElementById('view-settings').classList.remove('hidden');
         document.getElementById('input-gemini-key').value = appState.geminiKey || '';
         document.getElementById('input-groq-key').value = appState.groqKey || '';
+        document.getElementById('input-jsonbin-id').value = appState.jsonbinId || '';
+        document.getElementById('input-jsonbin-key').value = appState.jsonbinKey || '';
         updateThemeModeButtons();
       }
     }
@@ -2444,6 +2659,7 @@ ${toolsText}${brokenText}
         ...appState,
         geminiKey: '',
         groqKey: '',
+        jsonbinKey: '',
         exportedAt: new Date().toISOString()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -2482,6 +2698,13 @@ ${toolsText}${brokenText}
     // ==========================================
     loadState();
     switchTab('projects');
+    pullCloudSync(true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        pullCloudSync(true);
+      }
+    });
   </script>
 </body>
 </html>
