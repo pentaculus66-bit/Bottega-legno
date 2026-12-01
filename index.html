@@ -422,6 +422,34 @@
       <div class="rounded-3xl bg-m3-surfaceContainer p-5 border border-m3-outlineVariant/60 space-y-4">
         <div class="flex items-start gap-3">
           <div class="w-11 h-11 rounded-2xl bg-m3-secondaryContainer text-m3-onSecondaryContainer flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded text-2xl">brightness_medium</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl">Aspetto & Tema Automatico</h2>
+            <p class="text-sm text-m3-onSurfaceVariant mt-0.5">Scegli se mantenere sempre il tema chiaro, scuro oppure passare automaticamente in base all'ora del giorno (19:00 – 07:00).</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setThemeMode('auto')" data-theme-mode="auto" class="theme-mode-btn m3-ripple rounded-2xl p-3 border text-xs sm:text-sm font-semibold flex flex-col items-center gap-1.5 transition-colors">
+            <span class="material-symbols-rounded text-xl">schedule</span>
+            <span>Automatico</span>
+          </button>
+          <button type="button" onclick="setThemeMode('light')" data-theme-mode="light" class="theme-mode-btn m3-ripple rounded-2xl p-3 border text-xs sm:text-sm font-semibold flex flex-col items-center gap-1.5 transition-colors">
+            <span class="material-symbols-rounded text-xl">light_mode</span>
+            <span>Chiaro</span>
+          </button>
+          <button type="button" onclick="setThemeMode('dark')" data-theme-mode="dark" class="theme-mode-btn m3-ripple rounded-2xl p-3 border text-xs sm:text-sm font-semibold flex flex-col items-center gap-1.5 transition-colors">
+            <span class="material-symbols-rounded text-xl">dark_mode</span>
+            <span>Scuro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Backup & Sincronizzazione -->
+      <div class="rounded-3xl bg-m3-surfaceContainer p-5 border border-m3-outlineVariant/60 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-m3-secondaryContainer text-m3-onSecondaryContainer flex items-center justify-center shrink-0">
             <span class="material-symbols-rounded text-2xl">sync_alt</span>
           </div>
           <div>
@@ -905,8 +933,17 @@
     function applyColorTheme() {
       const paletteKey = COLOR_PALETTES[appState.colorTheme] ? appState.colorTheme : 'noce';
       const palette = COLOR_PALETTES[paletteKey];
-      const tokens = appState.darkMode ? palette.dark : palette.light;
+      const effectiveDark = isEffectiveDarkMode();
+      const tokens = effectiveDark ? palette.dark : palette.light;
       const root = document.documentElement;
+
+      root.classList.toggle('dark', effectiveDark);
+      const modeIcon = document.getElementById('dark-mode-icon');
+      if (modeIcon) {
+        modeIcon.textContent = appState.themeMode === 'auto'
+          ? 'brightness_auto'
+          : (effectiveDark ? 'light_mode' : 'dark_mode');
+      }
 
       root.style.setProperty('--m3-primary', tokens.primary);
       root.style.setProperty('--m3-on-primary', tokens.onPrimary);
@@ -1071,6 +1108,7 @@
 
     let appState = {
       darkMode: false,
+      themeMode: 'auto',
       colorTheme: 'noce',
       geminiKey: '',
       groqKey: '',
@@ -1079,6 +1117,14 @@
       tools: [],
       projects: []
     };
+
+    function isEffectiveDarkMode() {
+      const mode = appState.themeMode || (appState.darkMode ? 'dark' : 'auto');
+      if (mode === 'dark') return true;
+      if (mode === 'light') return false;
+      const hour = new Date().getHours();
+      return hour >= 19 || hour < 7;
+    }
 
     let currentProjectId = null;
     let currentToolFilter = 'all';
@@ -1098,6 +1144,7 @@
           appState = {
             ...appState,
             ...parsed,
+            themeMode: parsed.themeMode || (typeof parsed.darkMode === 'boolean' ? (parsed.darkMode ? 'dark' : 'light') : 'auto'),
             geminiModel: (!parsed.geminiModel || parsed.geminiModel === 'gemini-2.5-flash') ? 'gemini-3.8-flash' : parsed.geminiModel,
             tools: Array.isArray(parsed.tools) && parsed.tools.length ? parsed.tools : DEFAULT_TOOLS,
             projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_PROJECTS
@@ -1112,10 +1159,6 @@
         appState.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
       }
 
-      if (appState.darkMode) {
-        document.documentElement.classList.add('dark');
-        document.getElementById('dark-mode-icon').textContent = 'light_mode';
-      }
       applyColorTheme();
     }
 
@@ -1159,16 +1202,46 @@
         document.getElementById('view-settings').classList.remove('hidden');
         document.getElementById('input-gemini-key').value = appState.geminiKey || '';
         document.getElementById('input-groq-key').value = appState.groqKey || '';
+        updateThemeModeButtons();
       }
     }
 
-    function toggleDarkMode() {
-      appState.darkMode = !appState.darkMode;
-      document.documentElement.classList.toggle('dark', appState.darkMode);
-      document.getElementById('dark-mode-icon').textContent = appState.darkMode ? 'light_mode' : 'dark_mode';
+    function updateThemeModeButtons() {
+      const activeMode = appState.themeMode || 'auto';
+      document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+        const isSelected = btn.dataset.themeMode === activeMode;
+        btn.classList.toggle('bg-m3-primaryContainer', isSelected);
+        btn.classList.toggle('text-m3-onPrimaryContainer', isSelected);
+        btn.classList.toggle('border-m3-primary', isSelected);
+        btn.classList.toggle('bg-m3-surfaceContainerLow', !isSelected);
+        btn.classList.toggle('text-m3-onSurfaceVariant', !isSelected);
+        btn.classList.toggle('border-m3-outlineVariant/60', !isSelected);
+      });
+    }
+
+    function setThemeMode(mode) {
+      appState.themeMode = mode;
+      appState.darkMode = isEffectiveDarkMode();
       saveState();
       applyColorTheme();
+      updateThemeModeButtons();
+      const labels = { auto: 'Tema Automatico (ora del giorno)', light: 'Tema Chiaro', dark: 'Tema Scuro' };
+      showToast(labels[mode] || 'Tema aggiornato');
     }
+
+    function toggleDarkMode() {
+      const order = ['auto', 'light', 'dark'];
+      const current = appState.themeMode || 'auto';
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      setThemeMode(next);
+    }
+
+    // Controlla ogni minuto se il tema automatico deve cambiare in base all'orario
+    setInterval(() => {
+      if ((appState.themeMode || 'auto') === 'auto') {
+        applyColorTheme();
+      }
+    }, 60000);
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
